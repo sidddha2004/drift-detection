@@ -39,6 +39,8 @@ class DataConfig:
     split_seed: int = 0                # fixes the block->split assignment (independent of the model seed)
     activities: Sequence[int] = tuple(PROTOCOL_ACTIVITIES)
     trim_samples: int = 0              # samples cut from BOTH ends of every bout before windowing (D13; 0 = frozen v1 protocol)
+    dataset: str = "pamap2"            # pamap2 | realdisp
+    scenario: str = "ideal"            # realdisp only: ideal | self | mutual<k>
 
 
 @dataclass
@@ -100,17 +102,20 @@ def assign_splits(n: int, cfg: DataConfig, rng: np.random.Generator) -> np.ndarr
 def build_federation(cfg: DataConfig, project_root: Optional[Path] = None):
     """Returns (clients: {client_id: ClientData}, label_map: {activity_id: index}, audit: dict)."""
     root = Path(project_root or Path(__file__).resolve().parents[2]) / cfg.root
-    cols = _channel_cols(cfg.channels)
     label_map = {a: i for i, a in enumerate(sorted(cfg.activities))}
     clients: Dict[int, ClientData] = {}
     audit: Dict[int, dict] = {}
 
     for subj in cfg.subjects:
-        path = root / f"subject{subj}.dat"
-        if not path.exists():
-            continue
         raw_stats: dict = {}
-        bouts = load_bouts(path, subj, cols, cfg.activities, raw_stats)
+        if cfg.dataset == "realdisp":
+            from . import realdisp
+            bouts = realdisp.load_bouts(subj, cfg.scenario, activities=cfg.activities, stats=raw_stats)
+        else:
+            path = root / f"subject{subj}.dat"
+            if not path.exists():
+                continue
+            bouts = load_bouts(path, subj, _channel_cols(cfg.channels), cfg.activities, raw_stats)
         buckets = {s: {"x": [], "y": [], "p": []} for s in SPLITS}
         train_samples: List[np.ndarray] = []
         dropped_short = 0

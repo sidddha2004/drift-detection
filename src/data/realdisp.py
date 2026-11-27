@@ -71,6 +71,36 @@ def runs(lab: np.ndarray) -> List[Tuple[int, int, int]]:
     return [(int(lab[s]), int(s), int(e)) for s, e in zip(st, en)]
 
 
+SENSORS_USED = ("BACK", "RLA", "RC")          # D-R2: PAMAP2 analogue of chest, hand, ankle
+ACTIVITIES_USED = tuple(a for a in range(1, 34) if a not in (4, 8, 24, 26, 27))   # D-R4: 28 classes
+CLIENTS = (1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17)                        # D-R1
+
+
+def load_bouts(subject: int, scenario: str = "ideal", sensors=SENSORS_USED, activities=ACTIVITIES_USED,
+               raw: Path = DEFAULT_RAW, stats: dict = None):
+    """Usable bouts (contiguous runs of one activity label) of one subject/scenario, accelerometer of `sensors` in m/s^2.
+    Returns PAMAP2-compatible `Bout` objects. Label 0 (transitions) is skipped."""
+    from .pamap2 import Bout
+    stats = stats if stats is not None else {}
+    arr = load(Path(raw) / f"subject{subject}_{scenario}.log")
+    lab = labels(arr)
+    x = np.asarray(arr[:, acc_cols(sensors)], dtype=np.float32)
+    stats.update(rows=int(len(arr)), transient_rows=int((lab == 0).sum()), n_gaps=0, dropped_nan=0, dropped_activity=0)
+    bouts = []
+    for a, s, e in runs(lab):
+        if a == 0:
+            continue
+        if a not in activities:
+            stats["dropped_activity"] += e - s
+            continue
+        seg = x[s:e]
+        if np.isnan(seg).any() or (np.abs(seg).sum(1) == 0).any():
+            stats["dropped_nan"] += e - s
+            continue
+        bouts.append(Bout(subject, int(a), seg, int(s), 0.0))
+    return bouts
+
+
 def summary_by_activity(lab: np.ndarray) -> Dict[int, float]:
     """Seconds of data per activity label (0 = unlabelled)."""
     u, c = np.unique(lab, return_counts=True)

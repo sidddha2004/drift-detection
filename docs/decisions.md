@@ -293,3 +293,9 @@ D-R3. Windows of 2.56 s as in PAMAP2: 128 samples at 50 Hz, stride 64.
 D-R4. Activities: keep those with ideal median >= 15 s; drop 4, 8, 24, 26, 27 (too short for train/val/test windows). 28 classes remain. To revisit only if a class has no windows in some split.
 D-R5. Natural drift = switch from the ideal recording to the same subject's self recording at a known round (ground-truth onset = file boundary). Mutual files are too few (3 subjects) for confirmatory use; descriptive only.
 Next: R1 baselines (local / FedAvg / FedAvg + fine-tuning) on ideal data.
+
+## 2026-11-27 - REALDISP step R1 (baselines on ideal recordings; `results/realdisp/r1_summary.md`)
+Config `configs/realdisp_r1.yaml` (same model/optimiser/budget as PAMAP2 Phase 1 v2). Data choices made from data availability only (before training): 1 s trim per bout end (5 s would leave too few windows), 4-window blocks, bouts with < 8 windows dropped (2-6 per client), tuning seeds 1001-1003 only. Loader: `DataConfig(dataset="realdisp", scenario=...)`; PAMAP2 path unchanged (18 data tests pass).
+Results (3 seeds): E1 0.946, E2 0.991, E3 FedAvg 0.936, E3b FedAvg+FT 0.968 (worst client 0.906). As on PAMAP2, E3b is the strongest deployable baseline and becomes the starting model for the streams. The first chained run exited with code 1 after saving the E1-E3 file and before E3b; rerunning E3b reproduced the E3 numbers exactly.
+Caveat: test windows come from the same session as training (blocked split), so these scores are within-session; cross-session behaviour is exactly what the natural-drift step (R2) measures.
+Next: R2 precheck - does the E3b model lose accuracy on each client's SELF recording (natural drift strong enough?).

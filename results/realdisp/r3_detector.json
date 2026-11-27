@@ -18,9 +18,9 @@
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2460,
-  "recall": 0.4,
+  "recall": 0.2,
   "ever": 1.0,
-  "delay_mean": 16.0,
+  "delay_mean": 15.0,
   "n_drifted": 5
  },
  {
@@ -32,78 +32,78 @@
   "clean_windows": 2460,
   "recall": 0.6,
   "ever": 1.0,
-  "delay_mean": 17.0,
-  "n_drifted": 5
- },
- {
-  "seed": 1001,
-  "scenario": "S1",
-  "variant": "virtual_rotation_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2460,
-  "recall": 0.4,
-  "ever": 0.6,
-  "delay_mean": 16.0,
-  "n_drifted": 5
- },
- {
-  "seed": 1001,
-  "scenario": "S1",
-  "variant": "real_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2460,
-  "recall": 0.0,
-  "ever": 1.0,
-  "delay_mean": NaN,
-  "n_drifted": 5
- },
- {
-  "seed": 1001,
-  "scenario": "S2",
-  "variant": "virtual_rotation_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2510,
-  "recall": 0.4,
-  "ever": 0.6,
-  "delay_mean": 17.5,
-  "n_drifted": 5
- },
- {
-  "seed": 1001,
-  "scenario": "S2",
-  "variant": "real_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2510,
-  "recall": 0.0,
-  "ever": 1.0,
-  "delay_mean": NaN,
-  "n_drifted": 5
- },
- {
-  "seed": 1001,
-  "scenario": "S3",
-  "variant": "virtual_rotation_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2460,
-  "recall": 0.2,
-  "ever": 0.2,
   "delay_mean": 14.0,
   "n_drifted": 5
  },
  {
   "seed": 1001,
+  "scenario": "S1",
+  "variant": "virtual_rotation_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2460,
+  "recall": 0.2,
+  "ever": 0.6,
+  "delay_mean": 15.0,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1001,
+  "scenario": "S1",
+  "variant": "real_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2460,
+  "recall": 0.4,
+  "ever": 1.0,
+  "delay_mean": 19.5,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1001,
+  "scenario": "S2",
+  "variant": "virtual_rotation_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2510,
+  "recall": 0.0,
+  "ever": 0.6,
+  "delay_mean": NaN,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1001,
+  "scenario": "S2",
+  "variant": "real_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2510,
+  "recall": 0.4,
+  "ever": 1.0,
+  "delay_mean": 19.0,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1001,
+  "scenario": "S3",
+  "variant": "virtual_rotation_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2460,
+  "recall": 0.0,
+  "ever": 0.4,
+  "delay_mean": NaN,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1001,
   "scenario": "S3",
   "variant": "real_partial",
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2460,
   "recall": 0.0,
-  "ever": 0.4,
+  "ever": 0.6,
   "delay_mean": NaN,
   "n_drifted": 5
  },
@@ -116,7 +116,7 @@
   "clean_windows": 2460,
   "recall": 0.8,
   "ever": 1.0,
-  "delay_mean": 8.0,
+  "delay_mean": 7.5,
   "n_drifted": 5
  },
  {
@@ -128,7 +128,7 @@
   "clean_windows": 2460,
   "recall": 1.0,
   "ever": 1.0,
-  "delay_mean": 12.2,
+  "delay_mean": 11.6,
   "n_drifted": 5
  },
  {
@@ -138,33 +138,33 @@
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2460,
+  "recall": 0.6,
+  "ever": 1.0,
+  "delay_mean": 17.333333333333332,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1002,
+  "scenario": "S1",
+  "variant": "virtual_rotation_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2460,
+  "recall": 0.2,
+  "ever": 1.0,
+  "delay_mean": 19.0,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1002,
+  "scenario": "S1",
+  "variant": "real_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2460,
   "recall": 0.4,
   "ever": 1.0,
-  "delay_mean": 14.5,
-  "n_drifted": 5
- },
- {
-  "seed": 1002,
-  "scenario": "S1",
-  "variant": "virtual_rotation_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2460,
-  "recall": 0.0,
-  "ever": 1.0,
-  "delay_mean": NaN,
-  "n_drifted": 5
- },
- {
-  "seed": 1002,
-  "scenario": "S1",
-  "variant": "real_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2460,
-  "recall": 0.2,
-  "ever": 1.0,
-  "delay_mean": 6.0,
+  "delay_mean": 10.0,
   "n_drifted": 5
  },
  {
@@ -186,9 +186,9 @@
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2512,
-  "recall": 0.0,
+  "recall": 0.6,
   "ever": 1.0,
-  "delay_mean": NaN,
+  "delay_mean": 18.333333333333332,
   "n_drifted": 5
  },
  {
@@ -199,20 +199,20 @@
   "false_alarms": 0,
   "clean_windows": 2460,
   "recall": 0.0,
+  "ever": 0.4,
+  "delay_mean": NaN,
+  "n_drifted": 5
+ },
+ {
+  "seed": 1002,
+  "scenario": "S3",
+  "variant": "real_partial",
+  "fa_per_1000": 0.0,
+  "false_alarms": 0,
+  "clean_windows": 2460,
+  "recall": 0.2,
   "ever": 0.6,
-  "delay_mean": NaN,
-  "n_drifted": 5
- },
- {
-  "seed": 1002,
-  "scenario": "S3",
-  "variant": "real_partial",
-  "fa_per_1000": 0.0,
-  "false_alarms": 0,
-  "clean_windows": 2460,
-  "recall": 0.2,
-  "ever": 0.8,
-  "delay_mean": 6.0,
+  "delay_mean": 5.0,
   "n_drifted": 5
  },
  {
@@ -234,9 +234,9 @@
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2460,
-  "recall": 0.8,
+  "recall": 0.4,
   "ever": 1.0,
-  "delay_mean": 13.5,
+  "delay_mean": 15.0,
   "n_drifted": 5
  },
  {
@@ -246,9 +246,9 @@
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2460,
-  "recall": 0.6,
+  "recall": 0.4,
   "ever": 1.0,
-  "delay_mean": 11.0,
+  "delay_mean": 15.5,
   "n_drifted": 5
  },
  {
@@ -259,7 +259,7 @@
   "false_alarms": 0,
   "clean_windows": 2460,
   "recall": 0.0,
-  "ever": 0.4,
+  "ever": 0.6,
   "delay_mean": NaN,
   "n_drifted": 5
  },
@@ -272,7 +272,7 @@
   "clean_windows": 2460,
   "recall": 0.2,
   "ever": 1.0,
-  "delay_mean": 3.0,
+  "delay_mean": 5.0,
   "n_drifted": 5
  },
  {
@@ -283,7 +283,7 @@
   "false_alarms": 0,
   "clean_windows": 2502,
   "recall": 0.0,
-  "ever": 0.4,
+  "ever": 0.6,
   "delay_mean": NaN,
   "n_drifted": 5
  },
@@ -294,9 +294,9 @@
   "fa_per_1000": 0.0,
   "false_alarms": 0,
   "clean_windows": 2502,
-  "recall": 0.2,
+  "recall": 0.4,
   "ever": 1.0,
-  "delay_mean": 17.0,
+  "delay_mean": 15.5,
   "n_drifted": 5
  },
  {
@@ -307,7 +307,7 @@
   "false_alarms": 0,
   "clean_windows": 2460,
   "recall": 0.0,
-  "ever": 0.0,
+  "ever": 0.2,
   "delay_mean": NaN,
   "n_drifted": 5
  },
@@ -319,8 +319,8 @@
   "false_alarms": 0,
   "clean_windows": 2460,
   "recall": 0.2,
-  "ever": 0.8,
-  "delay_mean": 3.0,
+  "ever": 0.6,
+  "delay_mean": 5.0,
   "n_drifted": 5
  }
 ]

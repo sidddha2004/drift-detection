@@ -322,3 +322,13 @@ PAMAP2-tuned PH (delta 0.05, lambda 8, cooldown 30) on E3b error bits without ad
 5. Decision D-R8 (data-driven, before any R3 stream result): REALDISP val runs hold only 5-7 windows per activity, so the default 16-window val blocks put every block into the arrival pool and leave the clean calibration pool empty (the type classifier's calibration then fails). REALDISP streams use 4-window val blocks (`VAL_BLOCK`); R3a was re-run with it (overwrites `r3_detector.md`). PAMAP2 is unchanged.
 6. Type classifier: PAMAP2 mode classifier (766 Phase 3 episodes of seeds 1004-1010, 61% virtual) transferred unchanged; REALDISP copy of make_typer differs only in VAL_BLOCK. Every typer decision is logged per run (`typer_log`).
 7. R3 grid started: 14 systems x (N1 + 8 injected variants) x tuning seeds 1001-1003 -> `results/realdisp/streams_r3.json`.
+
+## REALDISP R3 grid (2026-11-28) - finished, two runner bugs found, rerun pending
+
+- The 375-stream grid (14 policies x 9 variants x seeds 1001-1003) finished: results/realdisp/streams_r3.json|log.
+- Bugs in experiments/realdisp_streams.py, now fixed (not yet rerun):
+  1. frozen_E3_global was started from the personal models (identical to frozen_E3b_personal); it now starts from the E3 global model.
+  2. apply_tuned was skipped: ADWIN ran with delta 0.05 instead of the tuned 0.3. PH policies are unaffected (tuned PH = 0.05 / 8).
+- Pending: rerun `--tag r3fix --policies frozen_E3_global adwin_full_fed_E4 frozen_E3b_personal` on the same 9 variants and
+  3 seeds (frozen_E3b_personal is a reproducibility check), then `experiments/realdisp_r3_summary.py`, which merges r3fix over r3.
+  No R3 numbers are to be reported for those two policies until then. Paused at the user's request.

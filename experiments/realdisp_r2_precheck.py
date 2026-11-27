@@ -44,7 +44,7 @@ def windows(subj, scenario, dc, label_map, mean, std):
     return x, np.concatenate(ys)
 
 
-def models(seed, clients, cal, n_classes, tc):
+def models(seed, clients, cal, n_classes, tc, with_global=False):
     path = CACHE / f"pretrained_seed{seed}.pt"
     if path.exists():
         blob = torch.load(path, map_location=DEVICE)
@@ -53,11 +53,15 @@ def models(seed, clients, cal, n_classes, tc):
             m = make_model(n_classes, 9, tc)
             m.load_state_dict(st)
             pers[int(c)] = m.eval()
+        if with_global:
+            g = make_model(n_classes, 9, tc)
+            g.load_state_dict(blob["global"])
+            return g.eval(), pers
         return pers
     glob, pers = pretrain_federation(clients, cal, n_classes, tc, seed)
     CACHE.mkdir(parents=True, exist_ok=True)
     torch.save({"global": glob.state_dict(), "personal": {c: m.state_dict() for c, m in pers.items()}}, path)
-    return pers
+    return (glob, pers) if with_global else pers
 
 
 def main():

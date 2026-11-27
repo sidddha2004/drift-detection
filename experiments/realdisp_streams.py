@@ -24,7 +24,7 @@ from src.eval.streaming import stream_metrics  # noqa: E402
 from src.fl.engine import TrainConfig  # noqa: E402
 from src.fl.streaming import run_stream  # noqa: E402
 from src.utils.io import load_config, run_metadata  # noqa: E402
-from phase4_streaming import LABEL_FREE, POLICIES, is_learned, train_mode_classifier  # noqa: E402
+from phase4_streaming import LABEL_FREE, POLICIES, apply_tuned, is_learned, train_mode_classifier  # noqa: E402
 from src.detect.detectors import make_calibration  # noqa: E402
 from src.detect.drift_type import Memory, episode_features, series  # noqa: E402
 from src.detect.signals import cal_signals  # noqa: E402
@@ -80,7 +80,7 @@ def main():
     out_path = OUT / f"streams_{args.tag}.json"
     runs = []
     for seed in args.seeds:
-        pers = pretrained(seed, clients, cal, n_classes, tc)
+        glob, pers = pretrained(seed, clients, cal, n_classes, tc, with_global=True)
         for var in args.variants:
             scn, v = var.split(":")
             if scn == "N1":
@@ -91,21 +91,22 @@ def main():
                 fac = lambda cid, cl, e, n, s, f3=f3: f3(cid, cl, e)
             drifted = sorted(c for c in ev if ev[c])
             for p in args.policies:
-                pol, log = POLICIES[p], []
+                pol, log = apply_tuned(POLICIES[p]), []   # tuned detector settings, as in phase4_streaming
+                start = {c: (glob if pol.start_model == "global" else pers[c]) for c in clients}
                 if is_learned(p) or p == "ph_mode_oracle":
                     if p == "ph_mode_oracle":
                         if scn == "N1":
                             continue                   # natural drift has no true mode
-                        typer = make_typer(None, None, pers, clients, seed, events=ev)
+                        typer = make_typer(None, None, start, clients, seed, events=ev)
                     else:
-                        typer = make_typer(clf, sc, pers, clients, seed)
+                        typer = make_typer(clf, sc, start, clients, seed)
 
                     def logged(cid, rec, typer=typer, log=log):
                         o = typer(cid, rec)
                         log.append([int(cid), int(rec["alarm_round"]), o["mode"] if o else None])
                         return o
                     pol = dataclasses.replace(pol, typer=logged)
-                res = run_stream(clients, pers, ev, N_ROUNDS, seed, n_classes, pol, tc, stream_factory=fac)
+                res = run_stream(clients, start, ev, N_ROUNDS, seed, n_classes, pol, tc, stream_factory=fac)
                 m = stream_metrics(res)
                 runs.append({"seed": seed, "scenario": scn, "variant": v, "policy": p, "drifted": drifted, "metrics": m,
                              "f1": res["f1"].tolist(), "alarms": res["alarms"], "up_bytes": res["up_bytes"].tolist(),

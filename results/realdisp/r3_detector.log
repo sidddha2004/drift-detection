@@ -1,0 +1,44 @@
+1001 N1 natural_self {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.8, 'ever': 1.0, 'delay_mean': 4.75, 'n_drifted': 5}
+1001 S1 virtual_gain_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.4, 'ever': 1.0, 'delay_mean': 16.0, 'n_drifted': 5}
+1001 S1 virtual_offset_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.6, 'ever': 1.0, 'delay_mean': 17.0, 'n_drifted': 5}
+1001 S1 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.4, 'ever': 0.6, 'delay_mean': 16.0, 'n_drifted': 5}
+1001 S1 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.0, 'ever': 1.0, 'delay_mean': nan, 'n_drifted': 5}
+1001 S2 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2510, 'recall': 0.4, 'ever': 0.6, 'delay_mean': 17.5, 'n_drifted': 5}
+1001 S2 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2510, 'recall': 0.0, 'ever': 1.0, 'delay_mean': nan, 'n_drifted': 5}
+1001 S3 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.2, 'ever': 0.2, 'delay_mean': 14.0, 'n_drifted': 5}
+1001 S3 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.0, 'ever': 0.4, 'delay_mean': nan, 'n_drifted': 5}
+1002 N1 natural_self {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.8, 'ever': 1.0, 'delay_mean': 8.0, 'n_drifted': 5}
+1002 S1 virtual_gain_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 1.0, 'ever': 1.0, 'delay_mean': 12.2, 'n_drifted': 5}
+1002 S1 virtual_offset_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.4, 'ever': 1.0, 'delay_mean': 14.5, 'n_drifted': 5}
+1002 S1 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.0, 'ever': 1.0, 'delay_mean': nan, 'n_drifted': 5}
+1002 S1 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.2, 'ever': 1.0, 'delay_mean': 6.0, 'n_drifted': 5}
+1002 S2 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2512, 'recall': 0.0, 'ever': 1.0, 'delay_mean': nan, 'n_drifted': 5}
+1002 S2 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2512, 'recall': 0.0, 'ever': 1.0, 'delay_mean': nan, 'n_drifted': 5}
+1002 S3 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.0, 'ever': 0.6, 'delay_mean': nan, 'n_drifted': 5}
+1002 S3 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.2, 'ever': 0.8, 'delay_mean': 6.0, 'n_drifted': 5}
+1003 N1 natural_self {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.6, 'ever': 0.8, 'delay_mean': 6.667, 'n_drifted': 5}
+1003 S1 virtual_gain_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.8, 'ever': 1.0, 'delay_mean': 13.5, 'n_drifted': 5}
+1003 S1 virtual_offset_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.6, 'ever': 1.0, 'delay_mean': 11.0, 'n_drifted': 5}
+1003 S1 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.0, 'ever': 0.4, 'delay_mean': nan, 'n_drifted': 5}
+1003 S1 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.2, 'ever': 1.0, 'delay_mean': 3.0, 'n_drifted': 5}
+1003 S2 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2502, 'recall': 0.0, 'ever': 0.4, 'delay_mean': nan, 'n_drifted': 5}
+1003 S2 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2502, 'recall': 0.2, 'ever': 1.0, 'delay_mean': 17.0, 'n_drifted': 5}
+1003 S3 virtual_rotation_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.0, 'ever': 0.0, 'delay_mean': nan, 'n_drifted': 5}
+1003 S3 real_partial {'fa_per_1000': 0.0, 'false_alarms': 0, 'clean_windows': 2460, 'recall': 0.2, 'ever': 0.8, 'delay_mean': 3.0, 'n_drifted': 5}
+# REALDISP R3a: PAMAP2-tuned Page-Hinkley on REALDISP streams (tuning seeds 1001-1003)
+
+PH delta 0.05, lambda 8.0, cooldown 30 windows; 2 labelled windows per round; 5 of 14 clients drift; recall within 20 rounds. Bound used on PAMAP2: <= 1 false alarm per 1,000 clean windows.
+
+| scenario | variant | FA / 1000 clean windows | recall (20 rounds) | alarmed ever | mean delay (rounds) |
+|---|---|---|---|---|---|
+| N1 | natural_self | 0.00 | 0.73 | 0.93 | 6.5 |
+| S1 | real_partial | 0.00 | 0.13 | 1.00 | 4.5 |
+| S1 | virtual_gain_partial | 0.00 | 0.73 | 1.00 | 13.9 |
+| S1 | virtual_offset_partial | 0.00 | 0.53 | 1.00 | 14.2 |
+| S1 | virtual_rotation_partial | 0.00 | 0.13 | 0.67 | 16.0 |
+| S2 | real_partial | 0.00 | 0.07 | 1.00 | 17.0 |
+| S2 | virtual_rotation_partial | 0.00 | 0.13 | 0.67 | 17.5 |
+| S3 | real_partial | 0.00 | 0.13 | 0.67 | 4.5 |
+| S3 | virtual_rotation_partial | 0.00 | 0.07 | 0.27 | 14.0 |
+
+Pooled false alarms: 0.00 per 1,000 clean windows.

@@ -1,18 +1,20 @@
-"""REALDISP streaming runs with NATURAL drift (scenario N1: switch from the ideal to the self-placement recording).
+"""REALDISP streaming runs: NATURAL drift (N1: ideal -> self recording at round 30) and INJECTED drift (S1-S3, `med`,
+same transforms as PAMAP2), 5 of 14 clients drifting, 2 labelled windows per round.
 
-Same engine, policies and pretrained-model recipe as the PAMAP2 streams (experiments/phase4_streaming.py); only the
-stream source differs (src/drift/natural.py). Tuning-side seeds only (1001-1010) until the REALDISP analysis plan is
-registered. Detector settings: the PAMAP2-tuned Page-Hinkley (delta 0.05, lambda 8) unless re-tuned later.
-    python experiments/realdisp_streams.py --tag smoke --seeds 1001 --policies frozen_E3b_personal ph_head_long
-Writes results/realdisp/streams_<tag>.json (metrics + per-round curves).
+Same engine, policies, pretrained-model recipe, PH settings (decision D-R7: PAMAP2 settings, not re-tuned) and type
+classifier (trained on PAMAP2 Phase 3 episodes of seeds 1004-1010; transferred unchanged) as the PAMAP2 streams.
+Tuning-side seeds only (1001-1010) until the REALDISP analysis plan is registered.
+    python experiments/realdisp_streams.py --tag r3 --variants N1:natural_self S1:virtual_gain_partial --policies ...
+Writes results/realdisp/streams_<tag>.json (metrics, per-round F1, alarms, uplink, typer decisions).
 """
 import argparse
+import dataclasses
 import json
+import os
 import sys
 from pathlib import Path
 
-import numpy as np
-
+os.environ.setdefault("DRIFT_BENCH", "v2")          # the PAMAP2 type classifier comes from the v2 Phase 3 episodes
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "experiments"))
@@ -22,11 +24,36 @@ from src.eval.streaming import stream_metrics  # noqa: E402
 from src.fl.engine import TrainConfig  # noqa: E402
 from src.fl.streaming import run_stream  # noqa: E402
 from src.utils.io import load_config, run_metadata  # noqa: E402
-from phase4_streaming import POLICIES  # noqa: E402
+from phase4_streaming import LABEL_FREE, POLICIES, is_learned, train_mode_classifier  # noqa: E402
+from src.detect.detectors import make_calibration  # noqa: E402
+from src.detect.drift_type import Memory, episode_features, series  # noqa: E402
+from src.detect.signals import cal_signals  # noqa: E402
+from src.drift import ClientStream  # noqa: E402
 from realdisp_r2_precheck import models as pretrained  # noqa: E402
+from realdisp_r3_detector import INJECTED, N_DRIFT, N_ROUNDS, ONSET, PER_ROUND, VAL_BLOCK, injected_setup  # noqa: E402
 
 TUNING_SIDE = set(range(1001, 1011))
 OUT = ROOT / "results/realdisp"
+SCN_FILE = {s: f for s, f, _ in INJECTED}
+
+
+def make_typer(clf, sc, models, clients, seed, events=None):
+    """As phase4_streaming.make_typer, but the clean calibration pool uses REALDISP's 4-window val blocks (VAL_BLOCK)."""
+    cal = {c: make_calibration(cal_signals(models[c], ClientStream(clients[c], [], 60, seed, block=VAL_BLOCK))) for c in clients}
+    mem = {c: Memory() for c in clients}
+
+    def typer(cid, rec):
+        out = episode_features(series(rec, cal[cid]), rec["alarm_window"], rec["per_round"], mem[cid])
+        if out is None:
+            return None
+        feats, sig = out
+        mem[cid].sigs.append(sig[:-1]); mem[cid].levels.append(float(sig[-1]))
+        if events is not None:
+            return {"mode": events[cid][0].mode if events[cid] else "virtual", "type4": None, "channels": ()}
+        proba = clf.predict_proba(sc.transform(feats[LABEL_FREE][None]))[0]
+        pv = float(proba[list(clf.classes_).index("virtual")])
+        return {"mode": "virtual" if pv >= 0.5 else "real", "type4": None, "channels": (), "p_virtual": pv}
+    return typer
 
 
 def main():
@@ -34,11 +61,7 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--seeds", type=int, nargs="+", default=[1001, 1002, 1003])
     ap.add_argument("--policies", nargs="+", required=True)
-    ap.add_argument("--source", default="self")
-    ap.add_argument("--n-drift", type=int, default=5)
-    ap.add_argument("--n-rounds", type=int, default=120)
-    ap.add_argument("--onset", type=int, default=30)
-    ap.add_argument("--per-round", type=int, default=2)
+    ap.add_argument("--variants", nargs="+", default=["N1:natural_self"])
     ap.add_argument("--confirmatory", action="store_true", help="allow evaluation seeds (only after the plan is registered)")
     args = ap.parse_args()
     if not args.confirmatory and not set(args.seeds) <= TUNING_SIDE:
@@ -49,25 +72,49 @@ def main():
     clients, lm, _ = build_federation(dc)
     n_classes = len(lm)
     cal = {c: (cl.x["val"], cl.y["val"]) for c, cl in clients.items()}
-    other = {c: other_session_windows(cl, args.source, dc) for c, cl in clients.items()}
+    other = {c: other_session_windows(cl, "self", dc) for c, cl in clients.items()}
+    clf = sc = None
+    if any(is_learned(p) for p in args.policies):
+        clf, sc = train_mode_classifier()
 
+    out_path = OUT / f"streams_{args.tag}.json"
     runs = []
     for seed in args.seeds:
         pers = pretrained(seed, clients, cal, n_classes, tc)
-        man = natural_manifest(clients, seed, args.n_rounds, args.onset, args.n_drift, args.source)
-        ev = natural_events(man)
-        fac = lambda cid, cl, e, n, s: NaturalClientStream(cl, e, n, s, other=other[cid] if e else None, per_round=args.per_round)
-        for p in args.policies:
-            res = run_stream(clients, pers, ev, args.n_rounds, seed, n_classes, POLICIES[p], tc, stream_factory=fac)
-            m = stream_metrics(res)
-            runs.append({"seed": seed, "scenario": "N1", "variant": man["variant"], "policy": p, "drifted": man["drifted_clients"],
-                         "metrics": m, "f1": res["f1"].tolist(), "alarms": res["alarms"], "up_bytes": res["up_bytes"].tolist(),
-                         "clients": res["clients"]})
-            print(f"seed {seed} {p:24s} drifted {man['drifted_clients']}  post-change F1 {m['post_change_f1']:.3f}  "
-                  f"clean {m['clean_clients_post_f1']:.3f}  alarms {len(res['alarms'])}  uplink {m['uplink_bytes'] / 1e3:.0f} kB", flush=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    json.dump({"meta": run_metadata(), "args": vars(args), "runs": runs}, open(OUT / f"streams_{args.tag}.json", "w"))
-    print("saved", OUT / f"streams_{args.tag}.json")
+        for var in args.variants:
+            scn, v = var.split(":")
+            if scn == "N1":
+                ev = natural_events(natural_manifest(clients, seed, N_ROUNDS, ONSET, N_DRIFT, "self"))
+                fac = lambda cid, cl, e, n, s: NaturalClientStream(cl, e, n, s, other=other[cid] if e else None, per_round=PER_ROUND, block=VAL_BLOCK)
+            else:
+                ev, f3 = injected_setup(clients, seed, SCN_FILE[scn], v)
+                fac = lambda cid, cl, e, n, s, f3=f3: f3(cid, cl, e)
+            drifted = sorted(c for c in ev if ev[c])
+            for p in args.policies:
+                pol, log = POLICIES[p], []
+                if is_learned(p) or p == "ph_mode_oracle":
+                    if p == "ph_mode_oracle":
+                        if scn == "N1":
+                            continue                   # natural drift has no true mode
+                        typer = make_typer(None, None, pers, clients, seed, events=ev)
+                    else:
+                        typer = make_typer(clf, sc, pers, clients, seed)
+
+                    def logged(cid, rec, typer=typer, log=log):
+                        o = typer(cid, rec)
+                        log.append([int(cid), int(rec["alarm_round"]), o["mode"] if o else None])
+                        return o
+                    pol = dataclasses.replace(pol, typer=logged)
+                res = run_stream(clients, pers, ev, N_ROUNDS, seed, n_classes, pol, tc, stream_factory=fac)
+                m = stream_metrics(res)
+                runs.append({"seed": seed, "scenario": scn, "variant": v, "policy": p, "drifted": drifted, "metrics": m,
+                             "f1": res["f1"].tolist(), "alarms": res["alarms"], "up_bytes": res["up_bytes"].tolist(),
+                             "clients": res["clients"], "typer_log": log,
+                             "true_mode": {str(c): ev[c][0].mode for c in drifted}})
+                print(f"seed {seed} {scn}:{v:26s} {p:22s} post {m['post_change_f1']:.3f} clean {m['clean_clients_post_f1']:.3f} "
+                      f"alarms {len(res['alarms'])} up {m['uplink_bytes'] / 1e3:.0f} kB typer {len(log)}", flush=True)
+            json.dump({"meta": run_metadata(), "args": vars(args), "runs": runs}, open(out_path, "w"))   # checkpoint
+    print("saved", out_path)
 
 
 if __name__ == "__main__":

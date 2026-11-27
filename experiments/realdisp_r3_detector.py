@@ -27,6 +27,7 @@ from realdisp_r2_precheck import models as pretrained  # noqa: E402
 
 OUT = ROOT / "results/realdisp"
 N_ROUNDS, ONSET, N_DRIFT, PER_ROUND, HORIZON = 120, 30, 5, 2, 20
+VAL_BLOCK = 4          # REALDISP val runs are 5-7 windows per activity: 16-window blocks would leave no clean calibration pool
 PH, COOLDOWN = (0.05, 8.0), 30
 INJECTED = [("S1", "s1_sudden", v) for v in ("virtual_gain_partial", "virtual_offset_partial", "virtual_rotation_partial", "real_partial")] + \
            [("S2", "s2_gradual", v) for v in ("virtual_rotation_partial", "real_partial")] + \
@@ -40,7 +41,7 @@ def injected_setup(clients, seed, scn_file, variant):
     cls = {c: sorted(np.unique(cl.y["train"]).tolist()) for c, cl in clients.items()}
     man = build_schedule(scn, sev, variant, "med", seed, sorted(clients), cls)
     ev = events_from_manifest(man)
-    fac = lambda cid, cl, e: ClientStream(cl, e, N_ROUNDS, seed, per_round=PER_ROUND, passes=int(scn.get("passes", 1)))
+    fac = lambda cid, cl, e: ClientStream(cl, e, N_ROUNDS, seed, per_round=PER_ROUND, block=VAL_BLOCK, passes=int(scn.get("passes", 1)))
     return ev, fac
 
 
@@ -88,7 +89,7 @@ def main():
         man = natural_manifest(clients, seed, N_ROUNDS, ONSET, N_DRIFT, "self")
         nev = natural_events(man)
         setups.append(("N1", "natural_self", nev,
-                       lambda cid, cl, e: NaturalClientStream(cl, e, N_ROUNDS, seed, other=other[cid] if e else None, per_round=PER_ROUND)))
+                       lambda cid, cl, e: NaturalClientStream(cl, e, N_ROUNDS, seed, other=other[cid] if e else None, per_round=PER_ROUND, block=VAL_BLOCK)))
         for scn, f, v in INJECTED:
             ev, fac = injected_setup(clients, seed, f, v)
             setups.append((scn, v, ev, fac))

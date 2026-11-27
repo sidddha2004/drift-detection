@@ -244,8 +244,10 @@ def make_online_detector(policy) -> object:
 
 
 def run_stream(clients: Dict[int, ClientData], start_models: Dict[int, torch.nn.Module], events: Dict[int, List[DriftEvent]],
-               n_rounds: int, seed: int, n_classes: int, policy: Policy, tc: TrainConfig, passes: int = 1) -> Dict:
-    """Run one policy on one drifting stream. `events` come from a Phase 2 manifest (ground truth for oracle triggers)."""
+               n_rounds: int, seed: int, n_classes: int, policy: Policy, tc: TrainConfig, passes: int = 1,
+               stream_factory=None) -> Dict:
+    """Run one policy on one drifting stream. `events` come from a Phase 2 manifest (ground truth for oracle triggers).
+    `stream_factory(cid, client, events, n_rounds, seed)` replaces the default ClientStream (natural drift, REALDISP)."""
     seed_everything(seed)
     gen = torch.Generator().manual_seed(seed + 7)
     C: Dict[int, _Client] = {}
@@ -253,7 +255,9 @@ def run_stream(clients: Dict[int, ClientData], start_models: Dict[int, torch.nn.
         m = copy.deepcopy(start_models[cid]).eval()
         m.lstm.flatten_parameters()
         tx, ty = to_tensors(cl.x["train"], cl.y["train"])
-        C[cid] = _Client(cid, tx, ty, reference_means(cl.x["train"], cl.y["train"], cl.mean, cl.std), m, ClientStream(cl, events[cid], n_rounds, seed, passes=passes), make_online_detector(policy))
+        stream = (stream_factory(cid, cl, events[cid], n_rounds, seed) if stream_factory is not None
+                  else ClientStream(cl, events[cid], n_rounds, seed, passes=passes))
+        C[cid] = _Client(cid, tx, ty, reference_means(cl.x["train"], cl.y["train"], cl.mean, cl.std), m, stream, make_online_detector(policy))
     cids = sorted(C)
     f1 = np.zeros((len(cids), n_rounds))
     acc = np.zeros_like(f1)

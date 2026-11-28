@@ -343,3 +343,10 @@ PAMAP2-tuned PH (delta 0.05, lambda 8, cooldown 30) on E3b error bits without ad
 - D-R9: the PAMAP2 type classifier does not transfer: real-drift recall 0.02 on REALDISP (PAMAP2 0.72); it labels
   almost everything virtual. Not tuned away; reported as a finding.
 - R4 plan drafted: docs/realdisp_r4_plan.md (DRAFT, awaiting user approval; open choice A keep typer / B refit typer).
+
+## REALDISP R4 plan registered (2026-11-28)
+
+- docs/realdisp_r4_plan.md frozen at commit 09dd4c3. User decision: A (PAMAP2 typer unchanged) is the primary confirmatory
+  experiment; B (typer refit on REALDISP tuning episodes) is an additional descriptive experiment.
+- Evaluation seeds run with 5 parallel processes on the local GPU (RTX 5050); streams are seeded, so parallelism does not
+  change results.

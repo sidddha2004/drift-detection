@@ -62,6 +62,8 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", default=[1001, 1002, 1003])
     ap.add_argument("--policies", nargs="+", required=True)
     ap.add_argument("--variants", nargs="+", default=["N1:natural_self"])
+    ap.add_argument("--typer", choices=["pamap2", "realdisp"], default="pamap2",
+                    help="pamap2: PAMAP2 typer unchanged (R4-A); realdisp: refit on REALDISP tuning episodes (R4-B, results/realdisp/typer_refit.pkl)")
     ap.add_argument("--confirmatory", action="store_true", help="allow evaluation seeds (only after the plan is registered)")
     args = ap.parse_args()
     if not args.confirmatory and not set(args.seeds) <= TUNING_SIDE:
@@ -75,7 +77,12 @@ def main():
     other = {c: other_session_windows(cl, "self", dc) for c, cl in clients.items()}
     clf = sc = None
     if any(is_learned(p) for p in args.policies):
-        clf, sc = train_mode_classifier()
+        if args.typer == "realdisp":
+            import pickle
+            blob = pickle.load(open(OUT / "typer_refit.pkl", "rb"))
+            clf, sc = blob["clf"], blob["sc"]
+        else:
+            clf, sc = train_mode_classifier()
 
     out_path = OUT / f"streams_{args.tag}.json"
     runs = []
@@ -108,7 +115,7 @@ def main():
                     pol = dataclasses.replace(pol, typer=logged)
                 res = run_stream(clients, start, ev, N_ROUNDS, seed, n_classes, pol, tc, stream_factory=fac)
                 m = stream_metrics(res)
-                runs.append({"seed": seed, "scenario": scn, "variant": v, "policy": p, "drifted": drifted, "metrics": m,
+                runs.append({"seed": seed, "scenario": scn, "variant": v, "policy": p, "typer": args.typer, "drifted": drifted, "metrics": m,
                              "f1": res["f1"].tolist(), "alarms": res["alarms"], "up_bytes": res["up_bytes"].tolist(),
                              "clients": res["clients"], "typer_log": log,
                              "true_mode": {str(c): ev[c][0].mode for c in drifted}})

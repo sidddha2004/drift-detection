@@ -1,0 +1,19 @@
+seed 13 N1:natural_self               typed_learned          post 0.619 clean 0.979 alarms 6 up 0 kB typer 6
+seed 13 S1:virtual_gain_partial       typed_learned          post 0.831 clean 0.979 alarms 6 up 0 kB typer 6
+seed 13 S1:virtual_offset_partial     typed_learned          post 0.850 clean 0.979 alarms 5 up 0 kB typer 5
+seed 13 S1:virtual_rotation_partial   typed_learned          post 0.901 clean 0.979 alarms 5 up 0 kB typer 5
+seed 13 S1:real_partial               typed_learned          post 0.875 clean 0.979 alarms 5 up 0 kB typer 5
+seed 13 S2:virtual_rotation_partial   typed_learned          post 0.918 clean 0.979 alarms 5 up 0 kB typer 5
+seed 13 S2:real_partial               typed_learned          post 0.769 clean 0.979 alarms 6 up 0 kB typer 6
+seed 13 S3:virtual_rotation_partial   typed_learned          post 0.910 clean 0.979 alarms 3 up 0 kB typer 3
+seed 13 S3:real_partial               typed_learned          post 0.872 clean 0.979 alarms 4 up 0 kB typer 4
+seed 17 N1:natural_self               typed_learned          post 0.507 clean 0.972 alarms 5 up 0 kB typer 5
+seed 17 S1:virtual_gain_partial       typed_learned          post 0.871 clean 0.972 alarms 5 up 0 kB typer 5
+seed 17 S1:virtual_offset_partial     typed_learned          post 0.840 clean 0.972 alarms 5 up 0 kB typer 5
+seed 17 S1:virtual_rotation_partial   typed_learned          post 0.865 clean 0.972 alarms 4 up 0 kB typer 4
+seed 17 S1:real_partial               typed_learned          post 0.732 clean 0.972 alarms 6 up 0 kB typer 6
+seed 17 S2:virtual_rotation_partial   typed_learned          post 0.870 clean 0.972 alarms 4 up 0 kB typer 4
+seed 17 S2:real_partial               typed_learned          post 0.814 clean 0.972 alarms 5 up 0 kB typer 5
+seed 17 S3:virtual_rotation_partial   typed_learned          post 0.890 clean 0.972 alarms 0 up 0 kB typer 0
+seed 17 S3:real_partial               typed_learned          post 0.862 clean 0.972 alarms 4 up 0 kB typer 4
+saved D:\drift\fl-drift-try_2\results\realdisp\streams_r4b_4.json

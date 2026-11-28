@@ -350,3 +350,17 @@ PAMAP2-tuned PH (delta 0.05, lambda 8, cooldown 30) on E3b error bits without ad
   experiment; B (typer refit on REALDISP tuning episodes) is an additional descriptive experiment.
 - Evaluation seeds run with 5 parallel processes on the local GPU (RTX 5050); streams are seeded, so parallelism does not
   change results.
+
+## REALDISP R4 results (2026-11-28) - registered analysis, evaluation seeds
+
+Plan frozen at 09dd4c3; runs streams_r4a_1..5 (A, 530 streams), streams_r4b_1..5 (B, 90 streams); analysis
+experiments/realdisp_r4_analysis.py -> results/realdisp/r4_analysis.md|json. Nothing re-run or re-tuned after unblinding.
+- A, natural displacement N1 (10 seeds): TLA 0.585 vs no adaptation 0.398 (+0.186 [0.157, 0.216], 10/10 seeds, Holm p 0.003)
+  -> H1 supported. vs PH+FedProx 0.448 (+0.137 [0.099, 0.172], 10/10, Holm p 0.003) -> H2 supported, and with 0 uplink
+  instead of 4.6 MB. vs PH+head 0.584 (+0.001 [-0.028, 0.029], p 0.85) -> H3 no difference. H4: clean clients identical
+  (difference exactly 0; local repairs never run on clients without alarms) -> non-inferior.
+- Pre-drift F1 ~0.97, so even the best repair leaves a large gap on natural displacement (~0.58).
+- Typer A transfers poorly: real recall 0.11 on injected real drift, chose alignment in 98% of N1 alarms. So on REALDISP,
+  TLA's benefit comes from detection + local repair, not from typing.
+- B (descriptive): refit typer real recall 0.55 / virtual 0.72. Injected mean 0.837 (A) -> 0.852 (B); oracle type 0.879;
+  head-only 0.858. B gains on real drift, loses a little on virtual, no change on N1 (0.578 vs 0.585).

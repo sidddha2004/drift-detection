@@ -1,0 +1,19 @@
+seed 999 N1:natural_self               typed_learned          post 0.563 clean 0.964 alarms 6 up 0 kB typer 6
+seed 999 S1:virtual_gain_partial       typed_learned          post 0.866 clean 0.964 alarms 5 up 0 kB typer 5
+seed 999 S1:virtual_offset_partial     typed_learned          post 0.892 clean 0.964 alarms 5 up 0 kB typer 5
+seed 999 S1:virtual_rotation_partial   typed_learned          post 0.885 clean 0.964 alarms 2 up 0 kB typer 2
+seed 999 S1:real_partial               typed_learned          post 0.806 clean 0.964 alarms 5 up 0 kB typer 5
+seed 999 S2:virtual_rotation_partial   typed_learned          post 0.887 clean 0.964 alarms 2 up 0 kB typer 2
+seed 999 S2:real_partial               typed_learned          post 0.796 clean 0.964 alarms 6 up 0 kB typer 6
+seed 999 S3:virtual_rotation_partial   typed_learned          post 0.897 clean 0.964 alarms 2 up 0 kB typer 2
+seed 999 S3:real_partial               typed_learned          post 0.864 clean 0.964 alarms 3 up 0 kB typer 3
+seed 2024 N1:natural_self               typed_learned          post 0.557 clean 0.974 alarms 4 up 0 kB typer 4
+seed 2024 S1:virtual_gain_partial       typed_learned          post 0.878 clean 0.974 alarms 5 up 0 kB typer 5
+seed 2024 S1:virtual_offset_partial     typed_learned          post 0.889 clean 0.974 alarms 5 up 0 kB typer 5
+seed 2024 S1:virtual_rotation_partial   typed_learned          post 0.864 clean 0.974 alarms 5 up 0 kB typer 5
+seed 2024 S1:real_partial               typed_learned          post 0.779 clean 0.974 alarms 6 up 0 kB typer 6
+seed 2024 S2:virtual_rotation_partial   typed_learned          post 0.859 clean 0.974 alarms 4 up 0 kB typer 4
+seed 2024 S2:real_partial               typed_learned          post 0.788 clean 0.974 alarms 5 up 0 kB typer 5
+seed 2024 S3:virtual_rotation_partial   typed_learned          post 0.854 clean 0.974 alarms 2 up 0 kB typer 2
+seed 2024 S3:real_partial               typed_learned          post 0.874 clean 0.974 alarms 3 up 0 kB typer 3
+saved D:\drift\fl-drift-try_2\results\realdisp\streams_r4b_2.json

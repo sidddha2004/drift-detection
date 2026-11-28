@@ -42,12 +42,13 @@ bootstrap CI (10,000 resamples, seed-level), as on PAMAP2.
 - Detector false alarms / recall / delay; typer recall per true mode; typer choices on N1.
 - Worst displaced client per system.
 
-## Decision needed before registration: the type classifier
+## Type classifier (decided by the user)
 
-- **A (default in this draft):** keep the PAMAP2 typer unchanged. Honest transfer test; expected finding: "the detector and
-  the repairs transfer, the type classifier does not".
-- **B:** retrain the typer on REALDISP tuning episodes (seeds 1004-1010, injected virtual/real, same features), check it on
-  1001-1003, then register. Costs one extra step; tests whether typing pays once the typer is fitted to the new sensors.
+- **A — primary, confirmatory:** the PAMAP2 typer unchanged. H1-H4 are tested on A only.
+- **B — additional, not confirmatory:** a typer refitted on REALDISP tuning episodes (seeds 1004-1010; injected virtual/real,
+  same 14 label-free features and model family), checked on 1001-1003, then frozen and run on the same 10 evaluation seeds.
+  Reported descriptively as "potential after adapting the typer" (TLA-B vs TLA-A, head-only and no adaptation, with
+  bootstrap CIs, no p-values). B is built after this registration, so it cannot influence H1-H4.
 
 ## Run cost (estimate)
 

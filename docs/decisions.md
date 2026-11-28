@@ -332,3 +332,14 @@ PAMAP2-tuned PH (delta 0.05, lambda 8, cooldown 30) on E3b error bits without ad
 - Pending: rerun `--tag r3fix --policies frozen_E3_global adwin_full_fed_E4 frozen_E3b_personal` on the same 9 variants and
   3 seeds (frozen_E3b_personal is a reproducibility check), then `experiments/realdisp_r3_summary.py`, which merges r3fix over r3.
   No R3 numbers are to be reported for those two policies until then. Paused at the user's request.
+
+## REALDISP R3 complete (2026-11-28)
+
+- Corrected rerun done (results/realdisp/streams_r3fix.json, 81 streams). Reproducibility: frozen_E3b_personal matches the
+  first grid exactly in all 27 streams. Summary: results/realdisp/r3_summary.md|json (r3fix merged over r3).
+- N1 natural displacement (tuning seeds): pre-drift 0.97 -> no adaptation 0.384; FedProx 0.447; PH+align 0.555;
+  PH+head 0.569; TLA 0.546. Local repairs clearly help; none closes the gap.
+- Injected S1-S3 mean: frozen 0.797, FedProx 0.832, align 0.820, head 0.870, TLA 0.825, mode oracle 0.886.
+- D-R9: the PAMAP2 type classifier does not transfer: real-drift recall 0.02 on REALDISP (PAMAP2 0.72); it labels
+  almost everything virtual. Not tuned away; reported as a finding.
+- R4 plan drafted: docs/realdisp_r4_plan.md (DRAFT, awaiting user approval; open choice A keep typer / B refit typer).

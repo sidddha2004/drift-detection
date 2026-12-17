@@ -37,10 +37,13 @@ def other_session_windows(client: ClientData, scenario: str, dc) -> tuple:
 
 
 def natural_manifest(client_ids, seed: int, n_rounds: int = 120, onset: int = 30, n_drift: int = 5,
-                     scenario: str = "self") -> Dict:
-    """Which clients switch to their `scenario` recording at round `onset` (drawn from the seed)."""
-    rng = np.random.default_rng((seed, 11))
-    drifted = sorted(int(c) for c in rng.choice(sorted(client_ids), size=n_drift, replace=False))
+                     scenario: str = "self", drifted=None) -> Dict:
+    """Which clients switch to their `scenario` recording at round `onset` (drawn from the seed, unless `drifted` fixes
+    them: used for the mutual recordings, which exist for subjects 2, 5 and 15 only)."""
+    if drifted is None:
+        rng = np.random.default_rng((seed, 11))
+        drifted = rng.choice(sorted(client_ids), size=n_drift, replace=False)
+    drifted = sorted(int(c) for c in drifted)
     return {"scenario": "N1", "variant": f"natural_{scenario}", "seed": int(seed), "n_rounds": n_rounds, "onset": onset,
             "source": scenario, "clients": sorted(int(c) for c in client_ids), "drifted_clients": drifted}
 

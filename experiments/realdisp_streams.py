@@ -35,6 +35,8 @@ from realdisp_r3_detector import INJECTED, N_DRIFT, N_ROUNDS, ONSET, PER_ROUND, 
 TUNING_SIDE = set(range(1001, 1011))
 OUT = ROOT / "results/realdisp"
 SCN_FILE = {s: f for s, f, _ in INJECTED}
+MUTUAL_SUBJECTS = [2, 5, 15]
+MUTUAL_EMPTY = {(15, "mutual4")}
 
 
 def make_typer(clf, sc, models, clients, seed, events=None):
@@ -64,6 +66,8 @@ def main():
     ap.add_argument("--variants", nargs="+", default=["N1:natural_self"])
     ap.add_argument("--typer", choices=["pamap2", "realdisp"], default="pamap2",
                     help="pamap2: PAMAP2 typer unchanged (R4-A); realdisp: refit on REALDISP tuning episodes (R4-B, results/realdisp/typer_refit.pkl)")
+    ap.add_argument("--ph", type=float, nargs=2, default=None, metavar=("DELTA", "LAM"),
+                    help="R5.4: override the PH setting of every PH-triggered policy (default: tuned PAMAP2 setting)")
     ap.add_argument("--confirmatory", action="store_true", help="allow evaluation seeds (only after the plan is registered)")
     args = ap.parse_args()
     if not args.confirmatory and not set(args.seeds) <= TUNING_SIDE:
@@ -75,6 +79,13 @@ def main():
     n_classes = len(lm)
     cal = {c: (cl.x["val"], cl.y["val"]) for c, cl in clients.items()}
     other = {c: other_session_windows(cl, "self", dc) for c, cl in clients.items()}
+    mutual = {}                                      # R5.3: (client, k) -> mutual<k> windows; subject15_mutual4 is empty
+    for var in args.variants:
+        if var.startswith("N2:"):
+            src = var.split(":")[1]
+            for c in MUTUAL_SUBJECTS:
+                if (c, src) not in MUTUAL_EMPTY:
+                    mutual[(c, src)] = other_session_windows(clients[c], src, dc)
     clf = sc = None
     if any(is_learned(p) for p in args.policies):
         if args.typer == "realdisp":
@@ -93,16 +104,22 @@ def main():
             if scn == "N1":
                 ev = natural_events(natural_manifest(clients, seed, N_ROUNDS, ONSET, N_DRIFT, "self"))
                 fac = lambda cid, cl, e, n, s: NaturalClientStream(cl, e, n, s, other=other[cid] if e else None, per_round=PER_ROUND, block=VAL_BLOCK)
+            elif scn == "N2":
+                drift_ids = [c for c in MUTUAL_SUBJECTS if (c, v) in mutual]
+                ev = natural_events(natural_manifest(clients, seed, N_ROUNDS, ONSET, len(drift_ids), v, drifted=drift_ids))
+                fac = lambda cid, cl, e, n, s, v=v: NaturalClientStream(cl, e, n, s, other=mutual[(cid, v)] if e else None, per_round=PER_ROUND, block=VAL_BLOCK)
             else:
                 ev, f3 = injected_setup(clients, seed, SCN_FILE[scn], v)
                 fac = lambda cid, cl, e, n, s, f3=f3: f3(cid, cl, e)
             drifted = sorted(c for c in ev if ev[c])
             for p in args.policies:
                 pol, log = apply_tuned(POLICIES[p]), []   # tuned detector settings, as in phase4_streaming
+                if args.ph and pol.trigger == "detector" and pol.detector_kind != "adwin":
+                    pol = dataclasses.replace(pol, detector=tuple(args.ph))
                 start = {c: (glob if pol.start_model == "global" else pers[c]) for c in clients}
                 if is_learned(p) or p == "ph_mode_oracle":
                     if p == "ph_mode_oracle":
-                        if scn == "N1":
+                        if scn in ("N1", "N2"):
                             continue                   # natural drift has no true mode
                         typer = make_typer(None, None, start, clients, seed, events=ev)
                     else:
@@ -115,7 +132,7 @@ def main():
                     pol = dataclasses.replace(pol, typer=logged)
                 res = run_stream(clients, start, ev, N_ROUNDS, seed, n_classes, pol, tc, stream_factory=fac)
                 m = stream_metrics(res)
-                runs.append({"seed": seed, "scenario": scn, "variant": v, "policy": p, "typer": args.typer, "drifted": drifted, "metrics": m,
+                runs.append({"seed": seed, "scenario": scn, "variant": v, "policy": p, "typer": args.typer, "ph": list(pol.detector) if pol.trigger == "detector" else None, "drifted": drifted, "metrics": m,
                              "f1": res["f1"].tolist(), "alarms": res["alarms"], "up_bytes": res["up_bytes"].tolist(),
                              "clients": res["clients"], "typer_log": log,
                              "true_mode": {str(c): ev[c][0].mode for c in drifted}})

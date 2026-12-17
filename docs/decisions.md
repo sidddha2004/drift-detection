@@ -364,3 +364,25 @@ experiments/realdisp_r4_analysis.py -> results/realdisp/r4_analysis.md|json. Not
   TLA's benefit comes from detection + local repair, not from typing.
 - B (descriptive): refit typer real recall 0.55 / virtual 0.72. Injected mean 0.837 (A) -> 0.852 (B); oracle type 0.879;
   head-only 0.858. B gains on real drift, loses a little on virtual, no change on N1 (0.578 vs 0.585).
+
+## REALDISP R5 registered (2026-12-17) - follow-up experiments, all DESCRIPTIVE (no new hypothesis tests)
+
+Author decision: run four small follow-ups before writing REALDISP into the conference paper. Registered here before any
+code or run. None changes H1-H4 or the R4 numbers; all are descriptive (means, seed-level 95% bootstrap CIs, no p-values).
+Evaluation seeds = the R4 ten (42 123 999 2024 7 11 13 17 19 23); tuning seeds 1001-1003 only where something is tuned.
+- R5.1 Detector on evaluation seeds (the R4-registered descriptive item missing from r4_analysis.md). Same procedure as
+  R3a (E3b model without adaptation, PAMAP2 PH 0.05/8, cooldown 30): FA per 1,000 clean windows, recall within 20 rounds,
+  alarmed ever, delay; N1 + the 8 injected variants. Script `realdisp_r3_detector.py --seeds ... --tag r5`.
+- R5.2 Oracle trigger on N1 (repair starts at the true onset): `oracle_align`, `oracle_head_long` on the 10 evaluation
+  seeds, compared with `ph_align` / `ph_head_long` from R4-A (same seeds, same streams). Question: how much of the gap to
+  pre-drift F1 is detection delay and how much is the repair itself.
+- R5.3 Mutual displacement N2 (D-R5: descriptive only). Clients 2, 5, 15 (the only subjects with mutual files) switch
+  from ideal to mutual<k> at round 30, one variant per k in 4..7 (subject15_mutual4 is empty -> 2 drifted clients there);
+  all other clients clean. Systems: no adaptation, PH+FedProx, PH+align, PH+head, TLA (typer A), oracle-trigger align/head.
+  10 evaluation seeds. Reported per k and per subject.
+- R5.4 PH re-tuned on REALDISP (sensitivity analysis promised in D-R7). Grid = the PAMAP2 D2 grid (delta {0.02,0.05,0.1,0.2}
+  x lambda {2,4,8,16}); selection rule = the PAMAP2 rule (FA <= 1 per 1,000 clean windows, then minimum objective delay
+  with a miss counted as 20 rounds), on tuning seeds 1001-1003, streams N1 + 8 injected. Then detection on the evaluation
+  seeds, and, if the selected setting differs from 0.05/8, streams on the evaluation seeds for PH+align, PH+head and TLA
+  (N1 + 8 injected) with the re-tuned PH. Reported beside the transferred-PH numbers; the primary REALDISP claim stays the
+  pure transfer (D-R7).

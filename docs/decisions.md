@@ -386,3 +386,33 @@ Evaluation seeds = the R4 ten (42 123 999 2024 7 11 13 17 19 23); tuning seeds 1
   seeds, and, if the selected setting differs from 0.05/8, streams on the evaluation seeds for PH+align, PH+head and TLA
   (N1 + 8 injected) with the re-tuned PH. Reported beside the transferred-PH numbers; the primary REALDISP claim stays the
   pure transfer (D-R7).
+
+## REALDISP R5 results (2026-12-17) - descriptive; `results/realdisp/r5_analysis.md|json`, `r5_detector.md`, `r5_ph_tune.md`
+
+Runs: streams_r5orc (20), streams_r5mut_1..5 (270), streams_r5ph_1..5 (270), all on the 10 evaluation seeds; analysis
+`experiments/realdisp_r5_analysis.py`. Nothing re-run or changed after seeing results.
+1. **R5.1 transferred PH on the evaluation seeds** (no adaptation): 0.00 FA per 1,000 clean windows in every variant;
+   N1 recall 0.78 (ever 0.98, delay 7.5 rounds); injected recall 0.06-0.84 (gain 0.84, offset 0.48, rotation 0.08-0.22,
+   real 0.06-0.30), pooled 0.32. Confirms R3a on the tuning seeds.
+2. **R5.2 an earlier trigger does not help on natural displacement.** Oracle trigger vs PH trigger, N1 post-change F1:
+   align 0.549 vs 0.571 (-0.022 [-0.039, -0.006]); head 0.569 vs 0.584 (-0.015 [-0.019, -0.011]). So detection delay is
+   not what limits recovery; the gap to pre-drift F1 (0.965) is the repair itself. Mechanism (from the engine code, not a
+   bug): the oracle fires 2 rounds after the onset and align fits on arrivals from 8 rounds before the trigger, i.e. mostly
+   pre-drift windows; a PH alarm ~7 rounds late puts that window at about the onset. Head training settles highest:
+   last-30-round F1 0.663 (PH + head) vs 0.586 (PH + align) vs 0.618 (TLA) [last-30 metric not registered; descriptive].
+3. **R5.3 mutual displacement (N2, clients 2/5/15, k = 4..7 sensors moved) is harsher than self-placement and shows the
+   same ranking.** Pre-drift 0.973 -> no adaptation 0.049; PH+FedProx 0.118 (2.5 MB uplink); PH+align 0.309; PH+head
+   0.348; TLA 0.350 (0 uplink). TLA - no adaptation +0.300 [0.278, 0.321]; TLA - FedProx +0.232 [0.209, 0.253];
+   TLA - head +0.001 [-0.020, +0.021]. PH recall 1.00; typer A chose alignment in 95% of 121 calls. Oracle trigger again
+   slightly worse (align -0.061, head -0.015). Remaining gap ~0.62: no local repair recovers a 4-7 sensor displacement.
+4. **R5.4 re-tuned PH.** Registered grid and rule select delta 0.02 / lambda 4 (on the grid edge: delta 0.02 is the
+   smallest value; grid kept as registered). Evaluation seeds: recall 0.32 -> 0.66, FA 0.00 -> 0.33 per 1,000 (inside the
+   bound), delay 12.0 -> 9.1 rounds. F1 effect is mixed: PH+head gains everywhere (injected mean +0.012 [0.010, 0.015],
+   N1 +0.008); align and TLA gain on virtual drift (+0.01 to +0.04) but lose on real drift (-0.04 to -0.05), because more
+   alarms reach the typer, which calls almost all of them virtual (D-R9); injected means unchanged (align -0.003, TLA
+   -0.003), N1 TLA -0.015 [-0.029, -0.001]. Clean clients unchanged (0.972-0.974). Conclusion: the transferred PH is
+   conservative but re-tuning it does not change any REALDISP conclusion; for TLA the type classifier, not detection, is
+   the bottleneck. The primary REALDISP claim stays the pure transfer (D-R7).
+Paper message from R4 + R5: on real (natural) sensor displacement, error-triggered local repair (head retraining or
+TLA) recovers +0.19 (self) / +0.30 (mutual) macro-F1 with zero uplink and no cost to clean clients, beats federated
+retraining, but closes only a third to a half of the gap; detection is not the limit, the repair is.

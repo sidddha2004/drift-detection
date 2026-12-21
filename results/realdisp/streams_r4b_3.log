@@ -1,0 +1,19 @@
+seed 7 N1:natural_self               typed_learned          post 0.608 clean 0.961 alarms 6 up 0 kB typer 6
+seed 7 S1:virtual_gain_partial       typed_learned          post 0.863 clean 0.961 alarms 5 up 0 kB typer 5
+seed 7 S1:virtual_offset_partial     typed_learned          post 0.853 clean 0.961 alarms 5 up 0 kB typer 5
+seed 7 S1:virtual_rotation_partial   typed_learned          post 0.837 clean 0.961 alarms 2 up 0 kB typer 2
+seed 7 S1:real_partial               typed_learned          post 0.771 clean 0.961 alarms 5 up 0 kB typer 5
+seed 7 S2:virtual_rotation_partial   typed_learned          post 0.852 clean 0.961 alarms 2 up 0 kB typer 2
+seed 7 S2:real_partial               typed_learned          post 0.840 clean 0.961 alarms 6 up 0 kB typer 6
+seed 7 S3:virtual_rotation_partial   typed_learned          post 0.884 clean 0.961 alarms 0 up 0 kB typer 0
+seed 7 S3:real_partial               typed_learned          post 0.869 clean 0.961 alarms 3 up 0 kB typer 3
+seed 11 N1:natural_self               typed_learned          post 0.577 clean 0.977 alarms 6 up 0 kB typer 6
+seed 11 S1:virtual_gain_partial       typed_learned          post 0.750 clean 0.977 alarms 5 up 0 kB typer 5
+seed 11 S1:virtual_offset_partial     typed_learned          post 0.838 clean 0.977 alarms 5 up 0 kB typer 5
+seed 11 S1:virtual_rotation_partial   typed_learned          post 0.821 clean 0.977 alarms 3 up 0 kB typer 3
+seed 11 S1:real_partial               typed_learned          post 0.743 clean 0.977 alarms 7 up 0 kB typer 7
+seed 11 S2:virtual_rotation_partial   typed_learned          post 0.835 clean 0.977 alarms 3 up 0 kB typer 3
+seed 11 S2:real_partial               typed_learned          post 0.821 clean 0.977 alarms 5 up 0 kB typer 5
+seed 11 S3:virtual_rotation_partial   typed_learned          post 0.872 clean 0.977 alarms 1 up 0 kB typer 1
+seed 11 S3:real_partial               typed_learned          post 0.862 clean 0.977 alarms 1 up 0 kB typer 1
+saved D:\drift\fl-drift-try_2\results\realdisp\streams_r4b_3.json

@@ -1,0 +1,10 @@
+seed 1001  E1_local_only    macroF1 0.9598  worst 0.8725  acc 0.9719  [26s]
+seed 1001  E2_centralized   macroF1 0.9943  worst 0.9836  acc 0.9959  [20s]
+seed 1001  E3_fedavg        macroF1 0.9348  worst 0.8379  acc 0.9594  [21s]
+seed 1002  E1_local_only    macroF1 0.9354  worst 0.7737  acc 0.9629  [24s]
+seed 1002  E2_centralized   macroF1 0.9848  worst 0.9143  acc 0.9882  [20s]
+seed 1002  E3_fedavg        macroF1 0.9410  worst 0.7759  acc 0.9623  [26s]
+seed 1003  E1_local_only    macroF1 0.9420  worst 0.8958  acc 0.9602  [26s]
+seed 1003  E2_centralized   macroF1 0.9942  worst 0.9805  acc 0.9956  [20s]
+seed 1003  E3_fedavg        macroF1 0.9327  worst 0.7719  acc 0.9558  [27s]
+saved results/realdisp/r1_baselines.json

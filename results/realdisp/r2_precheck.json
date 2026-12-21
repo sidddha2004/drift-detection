@@ -1,0 +1,1289 @@
+[
+ {
+  "seed": 1001,
+  "client": 1,
+  "scenario": "self",
+  "ideal_test_f1": 0.9717553688141924,
+  "other_session_f1": 0.03707737037303389,
+  "drop": 0.9346779984411585,
+  "n_windows": 643,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 3.7,
+   "RLA": 6.3,
+   "RC": 147.9
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 2,
+  "scenario": "self",
+  "ideal_test_f1": 0.9812857142857143,
+  "other_session_f1": 0.19505222251252471,
+  "drop": 0.7862334917731896,
+  "n_windows": 635,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 3.1,
+   "RLA": 61.2,
+   "RC": 21.0
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 2,
+  "scenario": "mutual4",
+  "ideal_test_f1": 0.9812857142857143,
+  "other_session_f1": 0.1832433712996516,
+  "drop": 0.7980423429860627,
+  "n_windows": 755,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 14.0,
+   "RLA": 16.4,
+   "RC": 24.1
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 2,
+  "scenario": "mutual5",
+  "ideal_test_f1": 0.9812857142857143,
+  "other_session_f1": 0.06225242326052842,
+  "drop": 0.9190332910251859,
+  "n_windows": 741,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 4.6,
+   "RLA": 73.2,
+   "RC": 23.8
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 2,
+  "scenario": "mutual6",
+  "ideal_test_f1": 0.9812857142857143,
+  "other_session_f1": 0.01646197904892444,
+  "drop": 0.9648237352367899,
+  "n_windows": 713,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 19.2,
+   "RLA": 15.4,
+   "RC": 153.4
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 2,
+  "scenario": "mutual7",
+  "ideal_test_f1": 0.9812857142857143,
+  "other_session_f1": 0.01313524621826666,
+  "drop": 0.9681504680674476,
+  "n_windows": 599,
+  "moved_used_sensors": [
+   "BACK",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 20.1,
+   "RLA": 19.3,
+   "RC": 154.3
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 3,
+  "scenario": "self",
+  "ideal_test_f1": 0.9205079365079365,
+  "other_session_f1": 0.2274836930468632,
+  "drop": 0.6930242434610733,
+  "n_windows": 592,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 7.8,
+   "RLA": 45.7,
+   "RC": 11.5
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 4,
+  "scenario": "self",
+  "ideal_test_f1": 0.9466666666666667,
+  "other_session_f1": 0.15257276447941595,
+  "drop": 0.7940939021872507,
+  "n_windows": 580,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 4.7,
+   "RLA": 59.8,
+   "RC": 28.4
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 5,
+  "scenario": "self",
+  "ideal_test_f1": 0.9752004445502896,
+  "other_session_f1": 0.5502108536487913,
+  "drop": 0.42498959090149835,
+  "n_windows": 608,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 14.3,
+   "RLA": 7.8,
+   "RC": 3.4
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 5,
+  "scenario": "mutual4",
+  "ideal_test_f1": 0.9752004445502896,
+  "other_session_f1": 0.04265101050815336,
+  "drop": 0.9325494340421363,
+  "n_windows": 667,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 24.1,
+   "RLA": 127.8,
+   "RC": 7.3
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 5,
+  "scenario": "mutual5",
+  "ideal_test_f1": 0.9752004445502896,
+  "other_session_f1": 0.0387016229712859,
+  "drop": 0.9364988215790038,
+  "n_windows": 385,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 158.3,
+   "RLA": 128.0,
+   "RC": 9.2
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 5,
+  "scenario": "mutual6",
+  "ideal_test_f1": 0.9752004445502896,
+  "other_session_f1": 0.029649140271855386,
+  "drop": 0.9455513042784343,
+  "n_windows": 707,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 23.6,
+   "RLA": 50.7,
+   "RC": 167.3
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 5,
+  "scenario": "mutual7",
+  "ideal_test_f1": 0.9752004445502896,
+  "other_session_f1": 0.04898867757306845,
+  "drop": 0.9262117669772212,
+  "n_windows": 607,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 14.4,
+   "RLA": 13.0,
+   "RC": 166.9
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 8,
+  "scenario": "self",
+  "ideal_test_f1": 0.9842209072978304,
+  "other_session_f1": 0.8933873294806973,
+  "drop": 0.09083357781713308,
+  "n_windows": 523,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 5.1,
+   "RLA": 9.1,
+   "RC": 3.8
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 9,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.3854740969027676,
+  "drop": 0.6145259030972323,
+  "n_windows": 598,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 3.2,
+   "RLA": 47.1,
+   "RC": 2.5
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 10,
+  "scenario": "self",
+  "ideal_test_f1": 0.9580026455026456,
+  "other_session_f1": 0.29999710763440973,
+  "drop": 0.6580055378682359,
+  "n_windows": 592,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 2.8,
+   "RLA": 9.9,
+   "RC": 31.3
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 11,
+  "scenario": "self",
+  "ideal_test_f1": 0.9634649301315968,
+  "other_session_f1": 0.017552903688500085,
+  "drop": 0.9459120264430968,
+  "n_windows": 541,
+  "moved_used_sensors": [
+   "BACK",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 32.1,
+   "RLA": 3.9,
+   "RC": 154.6
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 12,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.8414249544662996,
+  "drop": 0.1585750455337004,
+  "n_windows": 508,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 2.1,
+   "RLA": 13.4,
+   "RC": 4.7
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 14,
+  "scenario": "self",
+  "ideal_test_f1": 0.9187643467643468,
+  "other_session_f1": 0.11744299670157793,
+  "drop": 0.801321350062769,
+  "n_windows": 548,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 5.4,
+   "RLA": 144.9,
+   "RC": 13.8
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 15,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.411430914286787,
+  "drop": 0.588569085713213,
+  "n_windows": 554,
+  "moved_used_sensors": [
+   "BACK"
+  ],
+  "angles_used": {
+   "BACK": 20.1,
+   "RLA": 3.8,
+   "RC": 2.4
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 15,
+  "scenario": "mutual5",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.0010962739720313266,
+  "drop": 0.9989037260279686,
+  "n_windows": 683,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 158.3,
+   "RLA": 58.2,
+   "RC": 5.4
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 15,
+  "scenario": "mutual6",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.006058578650014867,
+  "drop": 0.9939414213499851,
+  "n_windows": 590,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 161.1,
+   "RLA": 58.0,
+   "RC": 2.7
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 15,
+  "scenario": "mutual7",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.03648500651890482,
+  "drop": 0.9635149934810951,
+  "n_windows": 522,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 44.1,
+   "RLA": 44.7,
+   "RC": 17.7
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 16,
+  "scenario": "self",
+  "ideal_test_f1": 0.9391580276448698,
+  "other_session_f1": 0.006475667189952904,
+  "drop": 0.9326823604549169,
+  "n_windows": 671,
+  "moved_used_sensors": [
+   "BACK"
+  ],
+  "angles_used": {
+   "BACK": 164.3,
+   "RLA": 17.5,
+   "RC": 3.6
+  }
+ },
+ {
+  "seed": 1001,
+  "client": 17,
+  "scenario": "self",
+  "ideal_test_f1": 0.9825356229448302,
+  "other_session_f1": 0.7265919616904453,
+  "drop": 0.25594366125438495,
+  "n_windows": 303,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 11.9,
+   "RLA": 5.2,
+   "RC": 2.9
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 1,
+  "scenario": "self",
+  "ideal_test_f1": 0.9657368502956739,
+  "other_session_f1": 0.03201966880840135,
+  "drop": 0.9337171814872726,
+  "n_windows": 643,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 3.7,
+   "RLA": 6.3,
+   "RC": 147.9
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 2,
+  "scenario": "self",
+  "ideal_test_f1": 0.9634285714285713,
+  "other_session_f1": 0.08173677377091752,
+  "drop": 0.8816917976576538,
+  "n_windows": 635,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 3.1,
+   "RLA": 61.2,
+   "RC": 21.0
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 2,
+  "scenario": "mutual4",
+  "ideal_test_f1": 0.9634285714285713,
+  "other_session_f1": 0.2015183523896946,
+  "drop": 0.7619102190388767,
+  "n_windows": 755,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 14.0,
+   "RLA": 16.4,
+   "RC": 24.1
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 2,
+  "scenario": "mutual5",
+  "ideal_test_f1": 0.9634285714285713,
+  "other_session_f1": 0.09631393395273531,
+  "drop": 0.867114637475836,
+  "n_windows": 741,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 4.6,
+   "RLA": 73.2,
+   "RC": 23.8
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 2,
+  "scenario": "mutual6",
+  "ideal_test_f1": 0.9634285714285713,
+  "other_session_f1": 0.001986886548778065,
+  "drop": 0.9614416848797932,
+  "n_windows": 713,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 19.2,
+   "RLA": 15.4,
+   "RC": 153.4
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 2,
+  "scenario": "mutual7",
+  "ideal_test_f1": 0.9634285714285713,
+  "other_session_f1": 0.0026968023629125462,
+  "drop": 0.9607317690656587,
+  "n_windows": 599,
+  "moved_used_sensors": [
+   "BACK",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 20.1,
+   "RLA": 19.3,
+   "RC": 154.3
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 3,
+  "scenario": "self",
+  "ideal_test_f1": 0.9486984126984127,
+  "other_session_f1": 0.17684063452573123,
+  "drop": 0.7718577781726814,
+  "n_windows": 592,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 7.8,
+   "RLA": 45.7,
+   "RC": 11.5
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 4,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.10619339962599006,
+  "drop": 0.8938066003740099,
+  "n_windows": 580,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 4.7,
+   "RLA": 59.8,
+   "RC": 28.4
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 5,
+  "scenario": "self",
+  "ideal_test_f1": 0.9440917107583774,
+  "other_session_f1": 0.7188481790689686,
+  "drop": 0.2252435316894088,
+  "n_windows": 608,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 14.3,
+   "RLA": 7.8,
+   "RC": 3.4
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 5,
+  "scenario": "mutual4",
+  "ideal_test_f1": 0.9440917107583774,
+  "other_session_f1": 0.13206796948028224,
+  "drop": 0.8120237412780952,
+  "n_windows": 667,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 24.1,
+   "RLA": 127.8,
+   "RC": 7.3
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 5,
+  "scenario": "mutual5",
+  "ideal_test_f1": 0.9440917107583774,
+  "other_session_f1": 0.017105765559373806,
+  "drop": 0.9269859451990036,
+  "n_windows": 385,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 158.3,
+   "RLA": 128.0,
+   "RC": 9.2
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 5,
+  "scenario": "mutual6",
+  "ideal_test_f1": 0.9440917107583774,
+  "other_session_f1": 0.0019007603041216487,
+  "drop": 0.9421909504542557,
+  "n_windows": 707,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 23.6,
+   "RLA": 50.7,
+   "RC": 167.3
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 5,
+  "scenario": "mutual7",
+  "ideal_test_f1": 0.9440917107583774,
+  "other_session_f1": 0.016994972859610165,
+  "drop": 0.9270967378987672,
+  "n_windows": 607,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 14.4,
+   "RLA": 13.0,
+   "RC": 166.9
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 8,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.8843342845844893,
+  "drop": 0.11566571541551074,
+  "n_windows": 523,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 5.1,
+   "RLA": 9.1,
+   "RC": 3.8
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 9,
+  "scenario": "self",
+  "ideal_test_f1": 0.979089947089947,
+  "other_session_f1": 0.43524516422694204,
+  "drop": 0.543844782863005,
+  "n_windows": 598,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 3.2,
+   "RLA": 47.1,
+   "RC": 2.5
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 10,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.5030575348881898,
+  "drop": 0.49694246511181017,
+  "n_windows": 592,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 2.8,
+   "RLA": 9.9,
+   "RC": 31.3
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 11,
+  "scenario": "self",
+  "ideal_test_f1": 0.988477366255144,
+  "other_session_f1": 0.0026098901098901097,
+  "drop": 0.9858674761452539,
+  "n_windows": 541,
+  "moved_used_sensors": [
+   "BACK",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 32.1,
+   "RLA": 3.9,
+   "RC": 154.6
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 12,
+  "scenario": "self",
+  "ideal_test_f1": 0.9927849927849928,
+  "other_session_f1": 0.8227468698829269,
+  "drop": 0.17003812290206588,
+  "n_windows": 508,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 2.1,
+   "RLA": 13.4,
+   "RC": 4.7
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 14,
+  "scenario": "self",
+  "ideal_test_f1": 0.9199899749373432,
+  "other_session_f1": 0.13061489980607627,
+  "drop": 0.7893750751312669,
+  "n_windows": 548,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 5.4,
+   "RLA": 144.9,
+   "RC": 13.8
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 15,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.408187889622743,
+  "drop": 0.591812110377257,
+  "n_windows": 554,
+  "moved_used_sensors": [
+   "BACK"
+  ],
+  "angles_used": {
+   "BACK": 20.1,
+   "RLA": 3.8,
+   "RC": 2.4
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 15,
+  "scenario": "mutual5",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.016566504288891244,
+  "drop": 0.9834334957111087,
+  "n_windows": 683,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 158.3,
+   "RLA": 58.2,
+   "RC": 5.4
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 15,
+  "scenario": "mutual6",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.0,
+  "drop": 1.0,
+  "n_windows": 590,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 161.1,
+   "RLA": 58.0,
+   "RC": 2.7
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 15,
+  "scenario": "mutual7",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.0526023166023166,
+  "drop": 0.9473976833976834,
+  "n_windows": 522,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 44.1,
+   "RLA": 44.7,
+   "RC": 17.7
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 16,
+  "scenario": "self",
+  "ideal_test_f1": 0.9446640316205533,
+  "other_session_f1": 0.05189353504600343,
+  "drop": 0.8927704965745499,
+  "n_windows": 671,
+  "moved_used_sensors": [
+   "BACK"
+  ],
+  "angles_used": {
+   "BACK": 164.3,
+   "RLA": 17.5,
+   "RC": 3.6
+  }
+ },
+ {
+  "seed": 1002,
+  "client": 17,
+  "scenario": "self",
+  "ideal_test_f1": 0.9642695468782425,
+  "other_session_f1": 0.6816631200119426,
+  "drop": 0.2826064268662999,
+  "n_windows": 303,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 11.9,
+   "RLA": 5.2,
+   "RC": 2.9
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 1,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.041611803962261655,
+  "drop": 0.9583881960377384,
+  "n_windows": 643,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 3.7,
+   "RLA": 6.3,
+   "RC": 147.9
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 2,
+  "scenario": "self",
+  "ideal_test_f1": 0.9384448884448886,
+  "other_session_f1": 0.19123915226290839,
+  "drop": 0.7472057361819802,
+  "n_windows": 635,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 3.1,
+   "RLA": 61.2,
+   "RC": 21.0
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 2,
+  "scenario": "mutual4",
+  "ideal_test_f1": 0.9384448884448886,
+  "other_session_f1": 0.1321676333173523,
+  "drop": 0.8062772551275363,
+  "n_windows": 755,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 14.0,
+   "RLA": 16.4,
+   "RC": 24.1
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 2,
+  "scenario": "mutual5",
+  "ideal_test_f1": 0.9384448884448886,
+  "other_session_f1": 0.09163682722497435,
+  "drop": 0.8468080612199143,
+  "n_windows": 741,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 4.6,
+   "RLA": 73.2,
+   "RC": 23.8
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 2,
+  "scenario": "mutual6",
+  "ideal_test_f1": 0.9384448884448886,
+  "other_session_f1": 0.03178739307421803,
+  "drop": 0.9066574953706705,
+  "n_windows": 713,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 19.2,
+   "RLA": 15.4,
+   "RC": 153.4
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 2,
+  "scenario": "mutual7",
+  "ideal_test_f1": 0.9384448884448886,
+  "other_session_f1": 0.018414328205307303,
+  "drop": 0.9200305602395813,
+  "n_windows": 599,
+  "moved_used_sensors": [
+   "BACK",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 20.1,
+   "RLA": 19.3,
+   "RC": 154.3
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 3,
+  "scenario": "self",
+  "ideal_test_f1": 0.8787545787545787,
+  "other_session_f1": 0.10458319614413387,
+  "drop": 0.7741713826104448,
+  "n_windows": 592,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 7.8,
+   "RLA": 45.7,
+   "RC": 11.5
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 4,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.10751079648687704,
+  "drop": 0.892489203513123,
+  "n_windows": 580,
+  "moved_used_sensors": [
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 4.7,
+   "RLA": 59.8,
+   "RC": 28.4
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 5,
+  "scenario": "self",
+  "ideal_test_f1": 0.9627747252747253,
+  "other_session_f1": 0.703140673819478,
+  "drop": 0.2596340514552473,
+  "n_windows": 608,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 14.3,
+   "RLA": 7.8,
+   "RC": 3.4
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 5,
+  "scenario": "mutual4",
+  "ideal_test_f1": 0.9627747252747253,
+  "other_session_f1": 0.04785448394548369,
+  "drop": 0.9149202413292417,
+  "n_windows": 667,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 24.1,
+   "RLA": 127.8,
+   "RC": 7.3
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 5,
+  "scenario": "mutual5",
+  "ideal_test_f1": 0.9627747252747253,
+  "other_session_f1": 0.030063291139240507,
+  "drop": 0.9327114341354847,
+  "n_windows": 385,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 158.3,
+   "RLA": 128.0,
+   "RC": 9.2
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 5,
+  "scenario": "mutual6",
+  "ideal_test_f1": 0.9627747252747253,
+  "other_session_f1": 0.012336093857832988,
+  "drop": 0.9504386314168923,
+  "n_windows": 707,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 23.6,
+   "RLA": 50.7,
+   "RC": 167.3
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 5,
+  "scenario": "mutual7",
+  "ideal_test_f1": 0.9627747252747253,
+  "other_session_f1": 0.015576489163028815,
+  "drop": 0.9471982361116965,
+  "n_windows": 607,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 14.4,
+   "RLA": 13.0,
+   "RC": 166.9
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 8,
+  "scenario": "self",
+  "ideal_test_f1": 0.9868131868131869,
+  "other_session_f1": 0.8750798006522916,
+  "drop": 0.11173338616089523,
+  "n_windows": 523,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 5.1,
+   "RLA": 9.1,
+   "RC": 3.8
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 9,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.35477217716800485,
+  "drop": 0.6452278228319952,
+  "n_windows": 598,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 3.2,
+   "RLA": 47.1,
+   "RC": 2.5
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 10,
+  "scenario": "self",
+  "ideal_test_f1": 0.9520000000000001,
+  "other_session_f1": 0.4547897472352288,
+  "drop": 0.49721025276477127,
+  "n_windows": 592,
+  "moved_used_sensors": [
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 2.8,
+   "RLA": 9.9,
+   "RC": 31.3
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 11,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.017835942308751504,
+  "drop": 0.9821640576912485,
+  "n_windows": 541,
+  "moved_used_sensors": [
+   "BACK",
+   "RC"
+  ],
+  "angles_used": {
+   "BACK": 32.1,
+   "RLA": 3.9,
+   "RC": 154.6
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 12,
+  "scenario": "self",
+  "ideal_test_f1": 0.8916320346320348,
+  "other_session_f1": 0.6652118290257486,
+  "drop": 0.22642020560628617,
+  "n_windows": 508,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 2.1,
+   "RLA": 13.4,
+   "RC": 4.7
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 14,
+  "scenario": "self",
+  "ideal_test_f1": 0.9207692307692308,
+  "other_session_f1": 0.08827976481022726,
+  "drop": 0.8324894659590035,
+  "n_windows": 548,
+  "moved_used_sensors": [
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 5.4,
+   "RLA": 144.9,
+   "RC": 13.8
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 15,
+  "scenario": "self",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.3197179337918371,
+  "drop": 0.6802820662081629,
+  "n_windows": 554,
+  "moved_used_sensors": [
+   "BACK"
+  ],
+  "angles_used": {
+   "BACK": 20.1,
+   "RLA": 3.8,
+   "RC": 2.4
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 15,
+  "scenario": "mutual5",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.0250620753230147,
+  "drop": 0.9749379246769853,
+  "n_windows": 683,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 158.3,
+   "RLA": 58.2,
+   "RC": 5.4
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 15,
+  "scenario": "mutual6",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.006127057289847988,
+  "drop": 0.993872942710152,
+  "n_windows": 590,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 161.1,
+   "RLA": 58.0,
+   "RC": 2.7
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 15,
+  "scenario": "mutual7",
+  "ideal_test_f1": 1.0,
+  "other_session_f1": 0.0,
+  "drop": 1.0,
+  "n_windows": 522,
+  "moved_used_sensors": [
+   "BACK",
+   "RLA"
+  ],
+  "angles_used": {
+   "BACK": 44.1,
+   "RLA": 44.7,
+   "RC": 17.7
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 16,
+  "scenario": "self",
+  "ideal_test_f1": 0.9931488801054019,
+  "other_session_f1": 0.06334781296113008,
+  "drop": 0.9298010671442718,
+  "n_windows": 671,
+  "moved_used_sensors": [
+   "BACK"
+  ],
+  "angles_used": {
+   "BACK": 164.3,
+   "RLA": 17.5,
+   "RC": 3.6
+  }
+ },
+ {
+  "seed": 1003,
+  "client": 17,
+  "scenario": "self",
+  "ideal_test_f1": 0.9755375059722887,
+  "other_session_f1": 0.8571647848260433,
+  "drop": 0.11837272114624542,
+  "n_windows": 303,
+  "moved_used_sensors": [],
+  "angles_used": {
+   "BACK": 11.9,
+   "RLA": 5.2,
+   "RC": 2.9
+  }
+ }
+]

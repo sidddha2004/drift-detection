@@ -1,0 +1,208 @@
+{
+ "meta": {
+  "git_commit": "33cc34d+dirty",
+  "timestamp_utc": "2026-12-17T13:34:56+00:00",
+  "python": "3.13.2",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU"
+ },
+ "grid": [
+  {
+   "delta": 0.02,
+   "lam": 2.0,
+   "fa_per_1000": 1.6339869281045751,
+   "false_alarms": 109,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.8518518518518519,
+   "ever": 0.9851851851851852,
+   "delay": 7.252173913043478,
+   "objective": 9.14074074074074
+  },
+  {
+   "delta": 0.02,
+   "lam": 4.0,
+   "fa_per_1000": 0.2998141152485459,
+   "false_alarms": 20,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.7111111111111111,
+   "ever": 0.9629629629629629,
+   "delay": 9.239583333333334,
+   "objective": 12.348148148148148
+  },
+  {
+   "delta": 0.02,
+   "lam": 8.0,
+   "fa_per_1000": 0.11992564609941836,
+   "false_alarms": 8,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.3925925925925926,
+   "ever": 0.8962962962962963,
+   "delay": 12.245283018867925,
+   "objective": 16.955555555555556
+  },
+  {
+   "delta": 0.02,
+   "lam": 16.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.1111111111111111,
+   "ever": 0.7037037037037037,
+   "delay": 12.733333333333333,
+   "objective": 19.192592592592593
+  },
+  {
+   "delta": 0.05,
+   "lam": 2.0,
+   "fa_per_1000": 1.4990705762427294,
+   "false_alarms": 100,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.8222222222222222,
+   "ever": 0.9851851851851852,
+   "delay": 7.342342342342342,
+   "objective": 9.592592592592593
+  },
+  {
+   "delta": 0.05,
+   "lam": 4.0,
+   "fa_per_1000": 0.404749055585537,
+   "false_alarms": 27,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.6666666666666666,
+   "ever": 0.8962962962962963,
+   "delay": 9.333333333333334,
+   "objective": 12.88888888888889
+  },
+  {
+   "delta": 0.05,
+   "lam": 8.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.31851851851851853,
+   "ever": 0.8148148148148148,
+   "delay": 12.30232558139535,
+   "objective": 17.548148148148147
+  },
+  {
+   "delta": 0.05,
+   "lam": 16.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.08888888888888889,
+   "ever": 0.6,
+   "delay": 12.333333333333334,
+   "objective": 19.31851851851852
+  },
+  {
+   "delta": 0.1,
+   "lam": 2.0,
+   "fa_per_1000": 1.4990705762427294,
+   "false_alarms": 100,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.7851851851851852,
+   "ever": 0.9555555555555556,
+   "delay": 7.367924528301887,
+   "objective": 10.08148148148148
+  },
+  {
+   "delta": 0.1,
+   "lam": 4.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.5777777777777777,
+   "ever": 0.8296296296296296,
+   "delay": 9.820512820512821,
+   "objective": 14.118518518518519
+  },
+  {
+   "delta": 0.1,
+   "lam": 8.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.22962962962962963,
+   "ever": 0.6518518518518519,
+   "delay": 12.258064516129032,
+   "objective": 18.22222222222222
+  },
+  {
+   "delta": 0.1,
+   "lam": 16.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.07407407407407407,
+   "ever": 0.4,
+   "delay": 12.7,
+   "objective": 19.45925925925926
+  },
+  {
+   "delta": 0.2,
+   "lam": 2.0,
+   "fa_per_1000": 1.3491635186184565,
+   "false_alarms": 90,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.7555555555555555,
+   "ever": 0.9333333333333333,
+   "delay": 7.715686274509804,
+   "objective": 10.718518518518518
+  },
+  {
+   "delta": 0.2,
+   "lam": 4.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.4222222222222222,
+   "ever": 0.6814814814814815,
+   "delay": 11.052631578947368,
+   "objective": 16.22222222222222
+  },
+  {
+   "delta": 0.2,
+   "lam": 8.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.11851851851851852,
+   "ever": 0.31851851851851853,
+   "delay": 10.25,
+   "objective": 18.844444444444445
+  },
+  {
+   "delta": 0.2,
+   "lam": 16.0,
+   "fa_per_1000": 0.0,
+   "false_alarms": 0,
+   "clean_windows": 66708,
+   "n_drifted": 135,
+   "recall": 0.044444444444444446,
+   "ever": 0.16296296296296298,
+   "delay": 11.166666666666666,
+   "objective": 19.607407407407408
+  }
+ ],
+ "selected": [
+  0.02,
+  4.0
+ ],
+ "feasible": true
+}

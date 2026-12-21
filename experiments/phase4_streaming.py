@@ -28,7 +28,7 @@ from src.detect.drift_type import FEATURE_NAMES, Memory, episode_features, serie
 from src.detect.signals import cal_signals  # noqa: E402
 
 TUNING_SIDE = set(range(1001, 1011))
-SCN_FILE = {"S1": "s1_sudden", "S2": "s2_gradual", "S3": "s3_recurring", "S4": "s4_feature"}
+SCN_FILE = {"S0": "s0_none", "S1": "s1_sudden", "S2": "s2_gradual", "S3": "s3_recurring", "S4": "s4_feature"}
 CACHE = ROOT / "results/raw/phase4"
 
 R_FULL_LOCAL = Response("full_local", "full", federated=False)
@@ -107,6 +107,29 @@ POLICIES = {
     "ph_adapter_local": Policy("ph_adapter_local", "detector", R_AD_LOCAL),
     "ph_adapter_fed": Policy("ph_adapter_fed", "detector", R_AD_FED),
 }
+# A6: E8 + deployable memory (K cached adapter states, switch tolerance tol)
+for _k in (0, 1, 2, 4):
+    for _t in (0.02, 0.05, 0.10):
+        for _w in (0, 3):                       # scoring window: since the alarm | last 3 rounds
+            _n = f"typed_memory_K{_k}_t{round(_t * 100):02d}" + (f"_w{_w}" if _w else "")
+            POLICIES[_n] = Policy(_n, "detector", respond_by_type=mode_typed_oracle, memory=_k, memory_tol=_t, memory_window=_w)
+
+
+# A6 M2: DP on federated uploads. *_dplog = no DP, logs update norms (tuning seeds -> clip bound C = median norm);
+# *_dp_z<z> = clip to C + Gaussian noise with multiplier z (C from results/phase7/dp_clip.json).
+_DP_BASE = {"ph_adapter_fed": R_AD_FED, "ph_full_fed_E5": R_FULL_FED}
+_DP_CLIP_FILE = ROOT / "results/phase7/dp_clip.json"
+_DP_CLIP = json.loads(_DP_CLIP_FILE.read_text()) if _DP_CLIP_FILE.exists() else {}
+for _b, _r in _DP_BASE.items():
+    POLICIES[f"{_b}_dplog"] = Policy(f"{_b}_dplog", "detector", dataclasses.replace(_r, dp_log=True))
+    if _b in _DP_CLIP:
+        for _z in (0.5, 1.0, 2.0, 4.0):
+            _n = f"{_b}_dp_z{_z:g}"
+            POLICIES[_n] = Policy(_n, "detector", dataclasses.replace(_r, dp_clip=_DP_CLIP[_b], dp_noise=_z))
+
+
+def is_learned(pname):
+    return pname.startswith(("typed_learned", "typed_memory"))
 
 
 LABEL_FREE = [FEATURE_NAMES.index(n) for n in ("dF_pre", "dF_post", "dF_delta", "dF_ramp", "dF_slope", "ent_delta", "ent_ramp",
@@ -207,7 +230,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     runs = []
     clf = sc = None
-    if any(p in ("typed_learned", "typed_learned_conf80") for p in args.policies):
+    if any(is_learned(p) for p in args.policies):
         clf, sc = train_mode_classifier()
     for seed in args.seeds:
         t0 = time.time()
@@ -217,12 +240,12 @@ def main():
         for sv in args.variants:
             scn_key, variant = sv.split(":")
             scn = load_yaml(scn_dir(ROOT) / f"{SCN_FILE[scn_key]}.yaml")
-            m = build_schedule(scn, sev, variant, args.severity, seed, cids, classes, args.timing)
+            m = build_schedule(scn, sev, None if scn_key == "S0" else variant, args.severity, seed, cids, classes, args.timing)
             ev = events_from_manifest(m)
             for pname in args.policies:
                 pol = apply_tuned(POLICIES[pname])
                 start = {c: (glob if pol.start_model == "global" else personal[c]) for c in cids}
-                if pname == "typed_learned":
+                if pname == "typed_learned" or pname.startswith("typed_memory"):
                     pol = dataclasses.replace(pol, typer=make_typer(clf, sc, start, clients, seed))
                 elif pname == "typed_learned_conf80":
                     pol = dataclasses.replace(pol, typer=make_typer(clf, sc, start, clients, seed, p_virtual=0.8))
@@ -232,7 +255,8 @@ def main():
                 met = stream_metrics(res)
                 runs.append({"seed": seed, "scenario": scn_key, "variant": variant, "severity": args.severity, "policy": pname,
                              "metrics": met, "f1": res["f1"].tolist(), "alpha": res["alpha"].tolist(), "alarms": res["alarms"],
-                             "up_bytes": res["up_bytes"].tolist(), "down_bytes": res["down_bytes"].tolist(),
+                             "up_bytes": res["up_bytes"].tolist(), "down_bytes": res["down_bytes"].tolist(), "memory_hits": res["memory_hits"],
+                             "update_norms": res["update_norms"], "n_uploads": res["n_uploads"],
                              "drifted": m["drifted_clients"], "clients": res["clients"]})
                 print(f"  {scn_key}:{variant:<26} {pname:<24} post {met['post_change_f1']:.3f} pre {met['pre_drift_f1']:.3f} "
                       f"rec {met['recovery_rounds']:.1f} clean {met['clean_clients_post_f1']:.3f} up {met['uplink_bytes'] / 1e3:.0f}kB "

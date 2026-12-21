@@ -1,0 +1,21 @@
+seed 42 N1:natural_self               oracle_align           post 0.652 clean 0.968 alarms 5 up 0 kB typer 0
+seed 42 N1:natural_self               oracle_head_long       post 0.647 clean 0.968 alarms 5 up 0 kB typer 0
+seed 123 N1:natural_self               oracle_align           post 0.482 clean 0.974 alarms 5 up 0 kB typer 0
+seed 123 N1:natural_self               oracle_head_long       post 0.521 clean 0.974 alarms 5 up 0 kB typer 0
+seed 999 N1:natural_self               oracle_align           post 0.626 clean 0.964 alarms 5 up 0 kB typer 0
+seed 999 N1:natural_self               oracle_head_long       post 0.623 clean 0.964 alarms 5 up 0 kB typer 0
+seed 2024 N1:natural_self               oracle_align           post 0.593 clean 0.974 alarms 5 up 0 kB typer 0
+seed 2024 N1:natural_self               oracle_head_long       post 0.521 clean 0.974 alarms 5 up 0 kB typer 0
+seed 7 N1:natural_self               oracle_align           post 0.495 clean 0.961 alarms 5 up 0 kB typer 0
+seed 7 N1:natural_self               oracle_head_long       post 0.556 clean 0.961 alarms 5 up 0 kB typer 0
+seed 11 N1:natural_self               oracle_align           post 0.512 clean 0.977 alarms 5 up 0 kB typer 0
+seed 11 N1:natural_self               oracle_head_long       post 0.608 clean 0.977 alarms 5 up 0 kB typer 0
+seed 13 N1:natural_self               oracle_align           post 0.590 clean 0.979 alarms 5 up 0 kB typer 0
+seed 13 N1:natural_self               oracle_head_long       post 0.635 clean 0.979 alarms 5 up 0 kB typer 0
+seed 17 N1:natural_self               oracle_align           post 0.558 clean 0.972 alarms 5 up 0 kB typer 0
+seed 17 N1:natural_self               oracle_head_long       post 0.518 clean 0.972 alarms 5 up 0 kB typer 0
+seed 19 N1:natural_self               oracle_align           post 0.452 clean 0.974 alarms 5 up 0 kB typer 0
+seed 19 N1:natural_self               oracle_head_long       post 0.495 clean 0.974 alarms 5 up 0 kB typer 0
+seed 23 N1:natural_self               oracle_align           post 0.526 clean 0.975 alarms 5 up 0 kB typer 0
+seed 23 N1:natural_self               oracle_head_long       post 0.563 clean 0.975 alarms 5 up 0 kB typer 0
+saved D:\drift\fl-drift-try_2\results\realdisp\streams_r5orc.json

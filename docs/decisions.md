@@ -256,3 +256,163 @@ Run exactly as registered in A5 (S0 streaming not run: runner has no S0 support;
 
 ## 2026-10-29 - Decision D17 (author): option B after Phase 6 - stop experiments, write the paper
 No further experiments (no recurring-drift memory fix, no severity sweep, no clustering, no S0 streaming run). Paper draft: `docs/paper/main.tex` (IEEEtran, journal) + `refs.bib`; figures from `experiments/phase6_figures.py` (`docs/paper/figs/`). Every number comes from `results/phase6/confirmatory.md`, `results/phase3_v2/*`, `results/phase1d/comparison.md`. Positive claims: H4 (adapter non-inferior, 96% less uplink), H1 on S1 (and S2 CI only), oracle 4-way typing value. Negative results reported: H2, H3, H5 not supported, S3 loss, weak 4-way typing from detected alarms, two-level detector no better than sparse-label PH, label-free detectors ~chance. Caveats written into the paper: E7a/E5 are our re-implementations (not official FedProx/FedDrift), seeds 1004-1010 not pristine, comparators of H3/H5 chosen from tuning results, S0 streaming not run. NOT done: LaTeX not compiled (no TeX installed here); bibliography unverified (entries from memory, flagged in refs.bib and in the paper text); author block, venue and page limit open.
+
+## 2026-10-30 - Paper: bibliography verified, Related Work expanded
+1. The 16 references of the plan document (`../Federated Drift Research Paper Plan.docx`, citation table) plus the 7 already cited were checked against Crossref / PMLR / NeurIPS / MLSys / JMLR / arXiv; `docs/paper/refs.bib` replaced by the verified version (source URL above every entry). Plan errors corrected: FedStream DOI is 10.1109/TSMC.2023.3293462 (not ...3292910), FLACC DOI is 10.1109/TII.2023.3252599 (not ...3252536), Chen et al. "Virtual concept drift ..." is IJDSA 21(1) art. 46, 2026 (online Dec 2025). Spot-checked the three corrected DOIs on Crossref.
+2. Related Work rewritten into four paragraphs (drift; FL under heterogeneity incl. FedNova, CFL, FLACC; FL under concept drift incl. FDAL survey, FedDrift, Flash, FedConD, CDA-FedAvg, FedStream, Chen et al. virtual drift; federated HAR incl. FedHAR, Aouedi survey). The "unverified bibliography" disclaimer was removed. All 21 keys cited, none missing. LaTeX still not compiled here.
+3. The 5 extra 2024-2026 references of the plan were verified and added (autocfl2024 = Gong et al. TBD 2024 "Adaptive Client Clustering ..."; jiang2026cm = X. Jiang, MDM 2026 3-page overview, single author, not "Jiang & Borcea"; wang2026falcon = malware-detection FAL, TMC 2026; land2026 = TCE 2026 early access, abstract not retrieved, cited by title only; driftguard2026 = Alnaim & Alwakeel, Electronics 2026, encrypted traffic, simulation only, ADWIN role unconfirmed). Cited in Related Work with claims limited to what was confirmed. 26 keys, all cited.
+4. Paper figures from cached results only (no training, no streaming reruns; seconds): `experiments/paper_figs/` (`figures.py`, `run_all.py`, `test_figures.py`, 5 tests pass). Run `python experiments/paper_figs/run_all.py` -> `docs/paper/figs/`: forest_confirmatory, paired_seeds, heatmap_policy_variant, s3_offphase, collateral_worst_client, alarm_delay, detectors_tradeoff, mode_classifier, typing_ladder, cost_recovery + summary_stats.md. summary_stats.md reproduces Tables I/II of main.tex exactly. New descriptive number: E8 alarms reach 262/300 drifted clients at ANY time after onset (median delay 23 rounds) vs recall 0.42 within the 20-round matching horizon of A3. The figures are not yet referenced in main.tex.
+5. Four of the new figures added to main.tex with captions and in-text references: detectors_tradeoff (Detection and typing), forest_confirmatory and s3_offphase (Confirmatory results / H1), typing_ladder (What typing is worth). All figure paths and \ref labels checked; LaTeX still not compiled.
+
+## 2026-11-22 - Decision D18 (author): follow-up experiments on a new branch `phase-7-memory-dp`
+Author reopened experiments (reverses D17 for two items only), on a separate branch so the Phase 6 work stays intact on `phase-6-confirmatory`: (1) deployable memory for recurring drift + edge-device memory budget, then (2) differential-privacy trade-off on federated uploads. Everything else (uplink/downlink, zero-byte detection, F1-vs-communication figures, novelty, communication-first framing) counts as done. Registered as Amendment A6 in `docs/analysis_plan.md` before any code or run.
+1. S3 failure traced from cached Phase 6 runs (no rerun): E8 drifted-client F1 by phase, rotation: on 0.692 / off 0.780 (E3b 0.598 / 0.932); real: on 0.584 / off 0.788 (E3b 0.581 / 0.932). Half of E8's responses (18 of 36 rotation, 20 of 38 real) start in the off-phase. => the loss is between episodes: responses arrive late and are never undone. `ph_head_long` loses less off-phase (0.913 / 0.845) because its alarms mostly fall inside the episode.
+2. **A6 M1 memory tuning (seeds 1001-1003, S3 rotation + real, 25 policies, `results/phase4_v2/mem_tune_*.json`): negative.** Best memory configuration 0.736 post-change F1 vs E8 0.735; all K in {0,1,2,4} give IDENTICAL results (a cached state was never selected). Registered selection rule picks K=0, tol=0.02, window=since-alarm (= "undo only"), i.e. practically E8. Scoring on the last 3 rounds switches more (25 vs 2 switches) but is worse (0.721).
+   Diagnosis (drifted clients, alarm-to-response at typing time): since-alarm scoring: 13 responses fall in the drift-off phase but 0 undo switches there (the scoring window starts at the alarm, i.e. inside the drift episode, so the original model never looks good enough); last-3-rounds scoring: 7 correct undos off-phase but 6 wrong undos while the drift is still on (3 rounds = ~6 labelled windows from 1-2 activity blocks, too little evidence). Root cause: with ~2 labelled windows per round arriving in activity blocks, a client cannot reliably tell drift-on from drift-off in a few rounds - the same limit that bounds detection. The memory itself is cheap (7.7 kB per cached state, <2% of the device budget; `results/phase7/memory_budget.md`).
+3. Memory budget (computed, `experiments/phase7_memory_budget.py`): deployed model 208 kB, adapter 7.7 kB, align map 0.4 kB, PH state 64 B, arrival buffers 270-810 kB, replay pool 8.7 MB (median client) -> peak ~9.2-9.8 MB per adapting client; the replay pool, not the model or the memory, dominates edge-device memory.
+4. **A6 M2 DP evaluation (10 evaluation seeds, S1-S3, 640 runs, `results/phase4_v2/dp_eval_*.json`; analysis `experiments/phase7_dp_tradeoff.py` -> `results/phase7/dp_tradeoff.md`, figure `docs/paper/figs/dp_tradeoff.pdf`): no useful privacy-utility trade-off exists at this scale.** Clip C fixed on tuning seeds (median update norm: adapter 6.10, E5 2.59). Drifted-client post-change F1, S1-S3 pooled: adapter z=0 0.704 -> z in {0.5,1,2,4} 0.276/0.274/0.274/0.275 (eps 55/22/9.4/4.3); E5 0.698 -> 0.292/0.261/0.261/0.261 (eps 52/21/9.2/4.2). Every noisy setting falls far below the no-upload systems (E8 0.729, E3b 0.682) and also hurts clean clients (0.940 -> ~0.888) through the shared aggregate. Uploads per drifted client drop from ~6-7 to ~3 because the noisy models stop improving.
+   Mechanism checked (not a bug; the z=0 log-only path reproduces the plain run in `tests/test_dp.py`): per-coordinate noise sigma = zC on d parameters gives noise norm z*sqrt(d)*C, i.e. 22x C (adapter, d=1971) and 115x C (E5, d=53,260) already at z=0.5, while averaging over at most 8 clients shrinks the noise norm by at most sqrt(8) ~ 2.8 (independent noise). Client-level DP needs hundreds to thousands of clients per round; with 8 clients the only private option that keeps accuracy is not to upload (E8, eps = 0 for the uploaded-update channel). Reported descriptively as registered; no smaller z was run.
+
+## 2026-11-24 - Supervisor feedback (IJCNN 2027): S0 control, memory on evaluation seeds, paper reframed
+Supervisor asked (23 Nov) for an honest "when does typing help" paper for IJCNN 2027 (6 pages, double-blind). Status per item: `docs/supervisor_feedback_status.md`; paper `docs/paper_ieee/main.tex`.
+1. **S0 no-drift control (descriptive; 7 systems x 10 evaluation seeds; `results/phase4_v2/s0_eval_*.json`, analysis `experiments/phase7_s0_mem.py` -> `results/phase7/s0_mem.md`).** Runner gained S0 support (`SCN_FILE["S0"]`, variant None). PH raises 0.9-1.5 false alarms per 8-client, 120-round stream. Whole-stream F1 vs Personalized (0.939): TLA -0.001, head -0.001, align -0.005, adapter -0.003, PH+full -0.003; periodic federated retraining -0.041 with 18.7 MB uplink although nothing drifts.
+2. **Memory on S3 with the 10 evaluation seeds (A6 M1, selected config K=0 tol 0.02, plus K=4; `mem_eval_*.json`): no gain.** 8 switches in 20 streams; post-change 0.709 vs TLA 0.711 (diff -0.002 [-0.011, +0.003], Wilcoxon p 0.38); off-phase 0.785 vs 0.784. K=0 and K=4 identical. Confirms the tuning-seed negative result.
+3. Numbers checked for the feedback: clean-user drop under periodic retraining is ~5 points (S1 0.944 -> 0.895; 4.4-5.4 by variant), not 6.7; alarm-triggered retraining costs 0.1-0.4. The federated adapter uploads the whole adapter (90 + 1,096 + 780 = 1,966 parameters, 7,864 B), not the bottleneck only. LSTM is 2-layer (19,200 + 33,280 + 780 = 53,260). 1,400 confirmatory streams = 14 systems x 10 variants x 10 seeds.
+
+## 2026-11-27 - REALDISP extension, step R0 (data audit; branch `realdisp-extension`)
+Second dataset for generalisation and NATURAL virtual drift. Raw data (UCI id 305, CC BY 4.0, 2.67 GB zip, 47 logs) in `D:\drift\datasets\realdisp\raw` (outside the repo), loader `src/data/realdisp.py` (column map from the dataset manual: 50 Hz; ts s/us, 9 sensors RLA RUA BACK LUA LLA RC RT LT LC x 13 [ACC GYR MAG QUAT], label last, 0 = none), audit `experiments/realdisp_r0_audit.py` -> `results/realdisp/r0_audit.md|json`.
+Facts from the files:
+1. Sampling 20 ms (50 Hz) in every file, no gaps > 0.02 s, no NaN except 48 values in subject15_mutual7. Accelerometer in m/s^2 (gravity ~9.8).
+2. Three files are EMPTY (all sensor values and timestamps 0, labels only): subject6_self, subject13_self, subject15_mutual4. subject7_ideal holds only 3 activities (94% unlabelled).
+3. 50-80% of rows are unlabelled (transitions). Each activity lasts only ~8-60 s per subject (median 11-64 s); activities 26/27 ~8 s, 4/8 ~11 s, 24 ~13 s.
+4. Self-placement does NOT move a fixed set of 3 sensors: which sensors moved differs per subject. Displacement measured as the angle between mean accelerometer vectors per activity (ideal vs self), median over activities; within-session noise floor 1.3-4.5 deg. Displaced sensors (> 20 deg) are often turned upside down (145-165 deg). Count over the 14 usable self files: RLA 5, RC 5, LT 4, LC 4, RUA 3, LUA 3, LLA 3, BACK 2 (+1 at 20 deg), RT 0. Subjects 7, 15, 17 barely moved anything (max <= 31 deg, mostly < 20). Mutual files (subjects 2, 5, 15) displace 2-5 sensors each by large angles.
+Decisions (data-availability rules, made before any model is trained):
+D-R1. Clients = subjects with a usable ideal AND self file: 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17 (14 clients). Excluded: 6 and 13 (empty self), 7 (ideal has 3 activities).
+D-R2. Sensors = BACK, RLA, RC accelerometers (9 channels), the PAMAP2 analogue of chest, hand, ankle, so the same LSTM is reused. Under self-placement 9-10 of the 14 clients have at least one of these three displaced, the others act as naturally clean clients.
+D-R3. Windows of 2.56 s as in PAMAP2: 128 samples at 50 Hz, stride 64.
+D-R4. Activities: keep those with ideal median >= 15 s; drop 4, 8, 24, 26, 27 (too short for train/val/test windows). 28 classes remain. To revisit only if a class has no windows in some split.
+D-R5. Natural drift = switch from the ideal recording to the same subject's self recording at a known round (ground-truth onset = file boundary). Mutual files are too few (3 subjects) for confirmatory use; descriptive only.
+Next: R1 baselines (local / FedAvg / FedAvg + fine-tuning) on ideal data.
+
+## 2026-11-27 - REALDISP step R1 (baselines on ideal recordings; `results/realdisp/r1_summary.md`)
+Config `configs/realdisp_r1.yaml` (same model/optimiser/budget as PAMAP2 Phase 1 v2). Data choices made from data availability only (before training): 1 s trim per bout end (5 s would leave too few windows), 4-window blocks, bouts with < 8 windows dropped (2-6 per client), tuning seeds 1001-1003 only. Loader: `DataConfig(dataset="realdisp", scenario=...)`; PAMAP2 path unchanged (18 data tests pass).
+Results (3 seeds): E1 0.946, E2 0.991, E3 FedAvg 0.936, E3b FedAvg+FT 0.968 (worst client 0.906). As on PAMAP2, E3b is the strongest deployable baseline and becomes the starting model for the streams. The first chained run exited with code 1 after saving the E1-E3 file and before E3b; rerunning E3b reproduced the E3 numbers exactly.
+Caveat: test windows come from the same session as training (blocked split), so these scores are within-session; cross-session behaviour is exactly what the natural-drift step (R2) measures.
+Next: R2 precheck - does the E3b model lose accuracy on each client's SELF recording (natural drift strong enough?).
+
+## 2026-11-27 - REALDISP step R2 pre-check (natural drift strength; `results/realdisp/r2_precheck.md`)
+E3b models (pretrained as for the PAMAP2 streams, tuning seeds 1001-1003) scored on each client's ideal test split and on ALL windows of its self / mutual recordings (frozen ideal normalisation).
+1. Natural drift is very strong. Self-placement, clients with at least one used sensor moved > 20 deg (10 of 14): macro-F1 0.92-1.00 -> 0.01-0.42, mean drop 0.78 (0.55-0.97). Mutual displacement: drop 0.79-1.00. Injected drift on PAMAP2 cost ~0.25.
+2. Session change alone costs too: the 4 clients whose three used sensors did not move (5, 8, 12, 17) drop 0.11-0.30 (mean 0.20). So natural drift = displacement + a new session (another day of performing the exercises); the two cannot be separated per window. Report it as such; never attribute the whole drop to displacement.
+3. Decision D-R6: natural drift is strong enough to study; continue. Use the self recordings as the natural-drift stream. Many displaced sensors are flipped (145-165 deg), so a per-IMU affine input map (TLA's virtual repair) can in principle undo them; the session-change part may need head retraining. Whether either works is an empirical question for the next step.
+4. Proposed stream design (to confirm before R3): 120 rounds, onset at round 30 = switch from the ideal recording to the self recording; per seed a random subset of clients switches (coverage chosen to match PAMAP2, about 5 of 14), the rest stay on ideal data as clean clients.
+
+## 2026-11-27 - REALDISP step R2: natural-drift streams built (`src/drift/natural.py`, `experiments/realdisp_streams.py`)
+1. Scenario N1: 120 rounds, onset round 30 = switch from the ideal to the self recording; 5 of 14 clients drift per seed (drawn from the seed); 2 labelled windows arrive per round. After the onset a drifted client's arrivals and its evaluation pool both come from the self recording, split into alternating 4-window blocks (disjoint). Before the onset and for clean clients the stream is identical to the PAMAP2 ClientStream with no events. Engine change: `run_stream(..., stream_factory=None)` (default unchanged). Tests: `tests/test_natural_stream.py` (4) + existing streaming tests (16) pass.
+2. Natural drift has no true mode (displacement + session change), so mode/type oracles do not apply to N1; oracle TRIGGERS (true onset) still do.
+3. Smoke run, tuning seed 1001 only (drifted 1, 2, 15, 16, 17; PAMAP2-tuned PH): post-change macro-F1 of drifted clients: no adaptation 0.274, PH + head retraining 0.477, PH + input alignment 0.507, oracle-trigger alignment 0.516, oracle-trigger head 0.481; clean clients 0.963 under every policy. One seed: mechanics check only, not a result.
+4. **Unit error found in the PAMAP2 benchmark description.** PAMAP2 and REALDISP accelerometers are in m/s^2 (mean |acc| 10-13 on PAMAP2), and the offset transform adds `magnitude` in raw units. So the "1 g offset" (severity med = 1.0) is in fact 1 m/s^2 (about 0.10 g); low/high are 0.5 and 2 m/s^2. The code is consistent (same transform everywhere); the LABEL "g" in severity.yaml, transforms.py, decisions.md and the paper text is wrong. All results stand; the paper must say "1 m/s^2 (about 0.1 g)".
+
+## 2026-11-28 - REALDISP step R3a: PH detector transfer (`results/realdisp/r3_detector.md`)
+PAMAP2-tuned PH (delta 0.05, lambda 8, cooldown 30) on E3b error bits without adaptation, tuning seeds 1001-1003, 5 of 14 clients drifting, 2 windows/round.
+1. False alarms: 0 in every scenario (pooled 0.00 per 1,000 clean windows; PAMAP2 bound <= 1). Clean error rates are low (clean macro-F1 0.96-0.99), so PH stays quiet.
+2. Natural drift (N1) is detected well: recall within 20 rounds 0.73, alarmed ever 0.93, mean delay 6.5 rounds (PAMAP2 S1: recall 0.42).
+3. Injected drift is detected poorly: recall 0.07-0.73 (gain 0.73, offset 0.53, rotation 0.07-0.13, label swap 0.07-0.13), although most drifted clients alarm eventually. Likely reasons: with 28 classes a swap of 2 class pairs touches ~14% of windows (PAMAP2: 4 of 12 classes); the 20-deg rotation and 1 m/s^2 offset hurt this model less. Not yet measured: the F1 cost of each injected variant on REALDISP (comes with the R3 stream runs).
+4. Decision D-R7: keep the PAMAP2 detector settings unchanged (a pure transfer test, the stronger generalisation claim). The detector is not re-tuned on REALDISP; a re-tuned variant may be reported later only as a sensitivity analysis.
+5. Decision D-R8 (data-driven, before any R3 stream result): REALDISP val runs hold only 5-7 windows per activity, so the default 16-window val blocks put every block into the arrival pool and leave the clean calibration pool empty (the type classifier's calibration then fails). REALDISP streams use 4-window val blocks (`VAL_BLOCK`); R3a was re-run with it (overwrites `r3_detector.md`). PAMAP2 is unchanged.
+6. Type classifier: PAMAP2 mode classifier (766 Phase 3 episodes of seeds 1004-1010, 61% virtual) transferred unchanged; REALDISP copy of make_typer differs only in VAL_BLOCK. Every typer decision is logged per run (`typer_log`).
+7. R3 grid started: 14 systems x (N1 + 8 injected variants) x tuning seeds 1001-1003 -> `results/realdisp/streams_r3.json`.
+
+## REALDISP R3 grid (2026-11-28) - finished, two runner bugs found, rerun pending
+
+- The 375-stream grid (14 policies x 9 variants x seeds 1001-1003) finished: results/realdisp/streams_r3.json|log.
+- Bugs in experiments/realdisp_streams.py, now fixed (not yet rerun):
+  1. frozen_E3_global was started from the personal models (identical to frozen_E3b_personal); it now starts from the E3 global model.
+  2. apply_tuned was skipped: ADWIN ran with delta 0.05 instead of the tuned 0.3. PH policies are unaffected (tuned PH = 0.05 / 8).
+- Pending: rerun `--tag r3fix --policies frozen_E3_global adwin_full_fed_E4 frozen_E3b_personal` on the same 9 variants and
+  3 seeds (frozen_E3b_personal is a reproducibility check), then `experiments/realdisp_r3_summary.py`, which merges r3fix over r3.
+  No R3 numbers are to be reported for those two policies until then. Paused at the user's request.
+
+## REALDISP R3 complete (2026-11-28)
+
+- Corrected rerun done (results/realdisp/streams_r3fix.json, 81 streams). Reproducibility: frozen_E3b_personal matches the
+  first grid exactly in all 27 streams. Summary: results/realdisp/r3_summary.md|json (r3fix merged over r3).
+- N1 natural displacement (tuning seeds): pre-drift 0.97 -> no adaptation 0.384; FedProx 0.447; PH+align 0.555;
+  PH+head 0.569; TLA 0.546. Local repairs clearly help; none closes the gap.
+- Injected S1-S3 mean: frozen 0.797, FedProx 0.832, align 0.820, head 0.870, TLA 0.825, mode oracle 0.886.
+- D-R9: the PAMAP2 type classifier does not transfer: real-drift recall 0.02 on REALDISP (PAMAP2 0.72); it labels
+  almost everything virtual. Not tuned away; reported as a finding.
+- R4 plan drafted: docs/realdisp_r4_plan.md (DRAFT, awaiting user approval; open choice A keep typer / B refit typer).
+
+## REALDISP R4 plan registered (2026-11-28)
+
+- docs/realdisp_r4_plan.md frozen at commit 09dd4c3. User decision: A (PAMAP2 typer unchanged) is the primary confirmatory
+  experiment; B (typer refit on REALDISP tuning episodes) is an additional descriptive experiment.
+- Evaluation seeds run with 5 parallel processes on the local GPU (RTX 5050); streams are seeded, so parallelism does not
+  change results.
+
+## REALDISP R4 results (2026-11-28) - registered analysis, evaluation seeds
+
+Plan frozen at 09dd4c3; runs streams_r4a_1..5 (A, 530 streams), streams_r4b_1..5 (B, 90 streams); analysis
+experiments/realdisp_r4_analysis.py -> results/realdisp/r4_analysis.md|json. Nothing re-run or re-tuned after unblinding.
+- A, natural displacement N1 (10 seeds): TLA 0.585 vs no adaptation 0.398 (+0.186 [0.157, 0.216], 10/10 seeds, Holm p 0.003)
+  -> H1 supported. vs PH+FedProx 0.448 (+0.137 [0.099, 0.172], 10/10, Holm p 0.003) -> H2 supported, and with 0 uplink
+  instead of 4.6 MB. vs PH+head 0.584 (+0.001 [-0.028, 0.029], p 0.85) -> H3 no difference. H4: clean clients identical
+  (difference exactly 0; local repairs never run on clients without alarms) -> non-inferior.
+- Pre-drift F1 ~0.97, so even the best repair leaves a large gap on natural displacement (~0.58).
+- Typer A transfers poorly: real recall 0.11 on injected real drift, chose alignment in 98% of N1 alarms. So on REALDISP,
+  TLA's benefit comes from detection + local repair, not from typing.
+- B (descriptive): refit typer real recall 0.55 / virtual 0.72. Injected mean 0.837 (A) -> 0.852 (B); oracle type 0.879;
+  head-only 0.858. B gains on real drift, loses a little on virtual, no change on N1 (0.578 vs 0.585).
+
+## REALDISP R5 registered (2026-12-17) - follow-up experiments, all DESCRIPTIVE (no new hypothesis tests)
+
+Author decision: run four small follow-ups before writing REALDISP into the conference paper. Registered here before any
+code or run. None changes H1-H4 or the R4 numbers; all are descriptive (means, seed-level 95% bootstrap CIs, no p-values).
+Evaluation seeds = the R4 ten (42 123 999 2024 7 11 13 17 19 23); tuning seeds 1001-1003 only where something is tuned.
+- R5.1 Detector on evaluation seeds (the R4-registered descriptive item missing from r4_analysis.md). Same procedure as
+  R3a (E3b model without adaptation, PAMAP2 PH 0.05/8, cooldown 30): FA per 1,000 clean windows, recall within 20 rounds,
+  alarmed ever, delay; N1 + the 8 injected variants. Script `realdisp_r3_detector.py --seeds ... --tag r5`.
+- R5.2 Oracle trigger on N1 (repair starts at the true onset): `oracle_align`, `oracle_head_long` on the 10 evaluation
+  seeds, compared with `ph_align` / `ph_head_long` from R4-A (same seeds, same streams). Question: how much of the gap to
+  pre-drift F1 is detection delay and how much is the repair itself.
+- R5.3 Mutual displacement N2 (D-R5: descriptive only). Clients 2, 5, 15 (the only subjects with mutual files) switch
+  from ideal to mutual<k> at round 30, one variant per k in 4..7 (subject15_mutual4 is empty -> 2 drifted clients there);
+  all other clients clean. Systems: no adaptation, PH+FedProx, PH+align, PH+head, TLA (typer A), oracle-trigger align/head.
+  10 evaluation seeds. Reported per k and per subject.
+- R5.4 PH re-tuned on REALDISP (sensitivity analysis promised in D-R7). Grid = the PAMAP2 D2 grid (delta {0.02,0.05,0.1,0.2}
+  x lambda {2,4,8,16}); selection rule = the PAMAP2 rule (FA <= 1 per 1,000 clean windows, then minimum objective delay
+  with a miss counted as 20 rounds), on tuning seeds 1001-1003, streams N1 + 8 injected. Then detection on the evaluation
+  seeds, and, if the selected setting differs from 0.05/8, streams on the evaluation seeds for PH+align, PH+head and TLA
+  (N1 + 8 injected) with the re-tuned PH. Reported beside the transferred-PH numbers; the primary REALDISP claim stays the
+  pure transfer (D-R7).
+
+## REALDISP R5 results (2026-12-17) - descriptive; `results/realdisp/r5_analysis.md|json`, `r5_detector.md`, `r5_ph_tune.md`
+
+Runs: streams_r5orc (20), streams_r5mut_1..5 (270), streams_r5ph_1..5 (270), all on the 10 evaluation seeds; analysis
+`experiments/realdisp_r5_analysis.py`. Nothing re-run or changed after seeing results.
+1. **R5.1 transferred PH on the evaluation seeds** (no adaptation): 0.00 FA per 1,000 clean windows in every variant;
+   N1 recall 0.78 (ever 0.98, delay 7.5 rounds); injected recall 0.06-0.84 (gain 0.84, offset 0.48, rotation 0.08-0.22,
+   real 0.06-0.30), pooled 0.32. Confirms R3a on the tuning seeds.
+2. **R5.2 an earlier trigger does not help on natural displacement.** Oracle trigger vs PH trigger, N1 post-change F1:
+   align 0.549 vs 0.571 (-0.022 [-0.039, -0.006]); head 0.569 vs 0.584 (-0.015 [-0.019, -0.011]). So detection delay is
+   not what limits recovery; the gap to pre-drift F1 (0.965) is the repair itself. Mechanism (from the engine code, not a
+   bug): the oracle fires 2 rounds after the onset and align fits on arrivals from 8 rounds before the trigger, i.e. mostly
+   pre-drift windows; a PH alarm ~7 rounds late puts that window at about the onset. Head training settles highest:
+   last-30-round F1 0.663 (PH + head) vs 0.586 (PH + align) vs 0.618 (TLA) [last-30 metric not registered; descriptive].
+3. **R5.3 mutual displacement (N2, clients 2/5/15, k = 4..7 sensors moved) is harsher than self-placement and shows the
+   same ranking.** Pre-drift 0.973 -> no adaptation 0.049; PH+FedProx 0.118 (2.5 MB uplink); PH+align 0.309; PH+head
+   0.348; TLA 0.350 (0 uplink). TLA - no adaptation +0.300 [0.278, 0.321]; TLA - FedProx +0.232 [0.209, 0.253];
+   TLA - head +0.001 [-0.020, +0.021]. PH recall 1.00; typer A chose alignment in 95% of 121 calls. Oracle trigger again
+   slightly worse (align -0.061, head -0.015). Remaining gap ~0.62: no local repair recovers a 4-7 sensor displacement.
+4. **R5.4 re-tuned PH.** Registered grid and rule select delta 0.02 / lambda 4 (on the grid edge: delta 0.02 is the
+   smallest value; grid kept as registered). Evaluation seeds: recall 0.32 -> 0.66, FA 0.00 -> 0.33 per 1,000 (inside the
+   bound), delay 12.0 -> 9.1 rounds. F1 effect is mixed: PH+head gains everywhere (injected mean +0.012 [0.010, 0.015],
+   N1 +0.008); align and TLA gain on virtual drift (+0.01 to +0.04) but lose on real drift (-0.04 to -0.05), because more
+   alarms reach the typer, which calls almost all of them virtual (D-R9); injected means unchanged (align -0.003, TLA
+   -0.003), N1 TLA -0.015 [-0.029, -0.001]. Clean clients unchanged (0.972-0.974). Conclusion: the transferred PH is
+   conservative but re-tuning it does not change any REALDISP conclusion; for TLA the type classifier, not detection, is
+   the bottleneck. The primary REALDISP claim stays the pure transfer (D-R7).
+Paper message from R4 + R5: on real (natural) sensor displacement, error-triggered local repair (head retraining or
+TLA) recovers +0.19 (self) / +0.30 (mutual) macro-F1 with zero uplink and no cost to clean clients, beats federated
+retraining, but closes only a third to a half of the gap; detection is not the limit, the repair is.

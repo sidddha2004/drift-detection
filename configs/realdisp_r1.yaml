@@ -1,0 +1,28 @@
+# REALDISP step R1: stationary baselines on the IDEAL recordings (decisions D-R1..D-R4, R1 items in docs/decisions.md).
+# Same model, optimiser and budget as PAMAP2 Phase 1 v2; only the data block differs.
+data:
+  dataset: realdisp
+  scenario: ideal
+  subjects: [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17]
+  activities: [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 28, 29, 30, 31, 32, 33]
+  window: 128            # 2.56 s at 50 Hz (D-R3)
+  stride: 64
+  train_frac: 0.60
+  val_frac: 0.15
+  split_mode: blocked
+  block_windows: 4       # bouts are short (~15-60 s): 4-window blocks so most bouts give >= 3 blocks
+  min_windows_per_bout: 8
+  trim_samples: 50       # 1 s from both ends of every bout (PAMAP2 used 5 s; bouts here are too short for that)
+  split_seed: 0
+train:
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  dropout: 0.3
+  hidden_size: 64
+  num_layers: 2
+budget:
+  total_epochs: 120
+  fedavg_local_epochs: 2
+  fedavg_rounds: 60
+seeds: [1001, 1002, 1003]   # tuning-side seeds only; evaluation seeds stay untouched until the pre-registered run
